@@ -49,6 +49,14 @@ This proves you control the domain. Cloudflare uses it for pre-validation.
 
 ---
 
+## Cloudflare integration (auto-add records)
+
+If your domain's DNS is on **Cloudflare**, you can connect your Cloudflare API token in **Settings → Integrations → Cloudflare**. When you add a tracking domain, turn on **Automatically add verification records** and SenderLab will add the TXT and CNAME records in your Cloudflare zone for you (it never overwrites existing records). The domain detail page shows which records were created, skipped, or failed.
+
+To create a Cloudflare API token with the right permissions, see [Cloudflare API token for SenderLab](/guides/cloudflare-api-token).
+
+---
+
 ## If you use Cloudflare DNS
 
 If your domain’s DNS is managed by **Cloudflare** (or you use Cloudflare as DNS):
@@ -101,8 +109,11 @@ Status is checked automatically in the background. Propagation can take a few mi
   <Card title="Validation" icon="check-circle">
     Handled by Cloudflare. When DNS is correct, verification and SSL usually complete in a few minutes.
   </Card>
+  <Card title="Cloudflare integration" icon="cloud" href="/guides/cloudflare-api-token">
+    Connect your Cloudflare API token to have SenderLab add TXT and CNAME records automatically when you add a tracking domain.
+  </Card>
 </CardGroup>
 
 <Note>
-For more on how tracking links and domains are used in campaigns, see [Campaign & template tracking links](/guides/tracking-links).
+For more on how tracking links and domains are used in campaigns, see [Campaign & template tracking links](/guides/tracking-links). For automatic DNS setup via Cloudflare, see [Cloudflare API token for SenderLab](/guides/cloudflare-api-token).
 </Note>

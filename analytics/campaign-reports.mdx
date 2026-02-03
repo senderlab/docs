@@ -1,0 +1,150 @@
+---
+title: "Campaign Comparison Report"
+description: "Compare your email campaigns side-by-side to find your best performers."
+icon: "chart-bar"
+---
+
+The Campaigns report is the best place to get a high-level view of how your different email sends are performing relative to each other.
+
+## Side-by-Side Stats
+
+Instead of clicking into each individual campaign, this view lists all your campaigns in a single table with core metrics:
+
+<CardGroup cols={3}>
+  <Card title="Sent" icon="paper-plane">
+    Total recipients you attempted to reach
+  </Card>
+  <Card title="Delivered" icon="check-circle">
+    Emails successfully received by mail servers
+  </Card>
+  <Card title="Unique Opens" icon="eye">
+    Number of unique people who opened your email
+  </Card>
+  <Card title="Open Rate" icon="percentage">
+    Unique Opens ÷ Total Sent recipients
+  </Card>
+  <Card title="Unique Clicks" icon="cursor-pointer">
+    Number of unique people who clicked a link
+  </Card>
+  <Card title="Click Rate" icon="chart-line">
+    Unique Clicks ÷ Total Sent recipients
+  </Card>
+</CardGroup>
+
+## Sorting and Filtering
+
+<Tabs>
+  <Tab title="Date Range">
+    Use the date range dropdown to filter campaigns that were active during a specific period:
+    - Last 7 days
+    - Last 30 days
+    - Last 90 days
+  </Tab>
+  
+  <Tab title="Sorting">
+    Click on any column header to sort the list:
+    - **Open Rate**: Find your highest-performing subject lines
+    - **Click Rate**: Identify which content drives action
+    - **Sent Date**: Review recent vs. historical performance
+  </Tab>
+</Tabs>
+
+## Deep Drill-Down
+
+Every campaign in the list is interactive. By clicking on a campaign name, you can automatically drill down into more granular insights for that specific send:
+
+<Steps>
+  <Step title="Top Countries">
+    See which regions had the most engagement for that campaign
+  </Step>
+  <Step title="Top Cities">
+    Identify localized engagement hotspots
+  </Step>
+  <Step title="Link Performance">
+    Track which specific links within that email were clicked the most
+  </Step>
+</Steps>
+
+## Example Report
+
+| Campaign | Sent | Delivered | Unique Opens | Open Rate | Unique Clicks | Click Rate |
+|----------|------|-----------|--------------|-----------|---------------|------------|
+| Summer Sale 2024 | 10,000 | 9,800 | 3,200 | 32.0% | 890 | 8.9% |
+| Product Launch | 8,500 | 8,300 | 2,100 | 24.7% | 650 | 7.6% |
+| Weekly Newsletter | 12,000 | 11,800 | 4,500 | 37.5% | 1,200 | 10.0% |
+
+<Tip>
+  Use this report weekly to identify winning content patterns and replicate them in your future sends.
+</Tip>
+
+## Performance Benchmarks
+
+Use these industry benchmarks to evaluate your campaigns:
+
+<CardGroup cols={2}>
+  <Card title="Good Open Rate" icon="thumbs-up">
+    20-30% for most industries
+  </Card>
+  <Card title="Good Click Rate" icon="thumbs-up">
+    2-5% for most industries
+  </Card>
+  <Card title="Excellent Open Rate" icon="star">
+    30%+ indicates strong subject lines and list quality
+  </Card>
+  <Card title="Excellent Click Rate" icon="star">
+    5%+ indicates highly relevant content
+  </Card>
+</CardGroup>
+
+<Note>
+  Benchmarks vary by industry, audience type (B2B vs. B2C), and list quality. Compare your performance to your own historical data for the most meaningful insights.
+</Note>
+
+## Finding Winning Patterns
+
+Use the campaign comparison to identify what works:
+
+<AccordionGroup>
+  <Accordion icon="envelope" title="Subject Lines">
+    Sort by Open Rate to find which subject line formulas resonate:
+    - Questions vs. statements
+    - Urgency vs. curiosity
+    - Personalization vs. generic
+  </Accordion>
+
+  <Accordion icon="clock" title="Send Times">
+    Compare campaigns sent at different times to find your audience's sweet spot:
+    - Morning vs. afternoon vs. evening
+    - Weekday vs. weekend
+    - Timezone considerations for global audiences
+  </Accordion>
+
+  <Accordion icon="users" title="Audience Segments">
+    If you send to different lists or segments, compare performance to identify your most engaged groups
+  </Accordion>
+
+  <Accordion icon="palette" title="Content Types">
+    Compare engagement on:
+    - Educational newsletters
+    - Product promotions
+    - Event announcements
+    - Transactional updates
+  </Accordion>
+</AccordionGroup>
+
+## Learn More
+
+<CardGroup cols={2}>
+  <Card title="Campaign API" icon="code" href="/api-reference/endpoints/campaigns-overview">
+    Manage campaigns programmatically
+  </Card>
+  <Card title="Geographic Insights" icon="globe" href="/analytics/countries">
+    View performance by country and city
+  </Card>
+  <Card title="Link Performance" icon="link" href="/analytics/links">
+    See which CTAs drive the most clicks
+  </Card>
+  <Card title="Conversion Tracking" icon="sparkles" href="/analytics/conversions">
+    Measure ROI and revenue by campaign
+  </Card>
+</CardGroup>

@@ -1,0 +1,37 @@
+---
+title: 'Get Tag Details'
+description: 'Retrieve details about a specific tag'
+---
+
+Retrieve details about a specific tag.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The tag ID
+</ParamField>
+
+<RequestExample>
+
+```bash cURL
+curl https://api.senderlab.io/api/organizations/1/tags/1 \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "organization_id": 1,
+    "name": "VIP",
+    "color": "#FF5733",
+    "created_at": "2024-01-01T00:00:00Z",
+    "updated_at": "2024-01-01T00:00:00Z"
+  }
+}
+```
+</ResponseExample>

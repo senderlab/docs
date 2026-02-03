@@ -1,0 +1,37 @@
+---
+title: 'Remove Contact from List'
+description: 'Remove a contact from a specific list'
+---
+
+Remove a contact from a specific list. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="string" required>
+  The contact ID
+</ParamField>
+
+<ParamField path="listId" type="integer" required>
+  The list ID to remove the contact from
+</ParamField>
+
+<RequestExample>
+```bash Request
+DELETE /api/organizations/:orgId/contacts/:id/lists/:listId
+```
+
+```bash cURL
+curl -X DELETE https://api.senderlab.io/api/organizations/1/contacts/1/lists/1 \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "message": "Contact removed from list successfully"
+}
+```
+</ResponseExample>

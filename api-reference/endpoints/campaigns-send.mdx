@@ -1,0 +1,42 @@
+---
+title: 'Send Campaign'
+description: 'Send a campaign immediately'
+---
+
+Send a campaign immediately. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The campaign ID
+</ParamField>
+
+<Note>
+  The campaign must be in `draft` status to send immediately.
+</Note>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/campaigns/:id/send
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/campaigns/1/send \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "status": "sending",
+    "sent_at": "2024-01-15T10:00:00Z"
+  },
+  "message": "Campaign sending initiated"
+}
+```
+</ResponseExample>

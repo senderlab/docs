@@ -1,0 +1,21 @@
+---
+title: 'Tag Removed'
+description: 'Start an automation when a tag is removed from a contact.'
+icon: 'tag'
+---
+
+The automation starts **when a tag is removed from a contact**. You can limit it to a specific tag so the automation only runs when that tag is removed.
+
+## When it runs
+
+- A tag is removed from a contact (e.g. from another automation or the API).
+- If you set **Which tag** in the trigger config, the automation runs only when that tag is removed. Otherwise it runs for any tag removed in the organization.
+
+## What you can choose in the builder
+
+- **Tag (optional)** — Choose a tag to filter by. Leave unset to run for any tag removed.
+
+## Typical use cases
+
+- Cleanup or re-segmenting when a “trial” or “churned” tag is removed.
+- Re-engagement when a “do not email” tag is removed and the contact is back in scope.

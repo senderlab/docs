@@ -1,0 +1,25 @@
+---
+title: 'Segment Check'
+description: 'Check if the contact is in a segment; branch to Yes or No.'
+icon: 'filter'
+---
+
+**Segment Check** checks whether the contact is in the chosen segment. The contact goes down the **Yes** path if they’re in the segment, or the **No** path if they’re not.
+
+## What it does
+
+- Evaluates the contact against the segment’s conditions (e.g. “in list X and has tag Y,” or “custom field plan equals premium”).
+- Branches the flow: **Yes** if in segment, **No** if not.
+
+## What you set in the builder
+
+- **Segment** — The segment to check. The contact must match this segment’s conditions to go down the Yes path.
+
+## How branching works
+
+- **Yes** — Contact is in the segment. Connect the next step(s) to the Yes output.
+- **No** — Contact is not in the segment. Connect the next step(s) to the No output.
+
+<Tip>
+Use **Segment Check** to send different content to different audiences (e.g. in-segment gets one email, not-in-segment gets another) or to skip steps when the contact doesn’t match.
+</Tip>

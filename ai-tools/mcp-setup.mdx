@@ -1,0 +1,222 @@
+---
+title: 'MCP Server Setup'
+description: 'Configure the SenderLab MCP server for Cursor, Claude Desktop, or other MCP clients'
+icon: 'gear'
+---
+
+Follow these steps to set up the SenderLab MCP server and start using it with your AI assistant. **Clients use the MCP server online (remote URL)**; they do not need the SenderLab codebase or Bun installed locally.
+
+## Prerequisites
+
+- A SenderLab account (or your own SenderLab instance)
+- JWT authentication token from the SenderLab API
+
+## Step 1: Get a JWT Token
+
+Authenticate to get a JWT token. Use your SenderLab API URL (e.g. `https://api.senderlab.io` or your self‑hosted URL):
+
+<RequestExample>
+```bash cURL
+curl -X POST https://api.senderlab.io/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "your@email.com",
+    "password": "yourpassword"
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "user": { "id": 1, "email": "your@email.com", "first_name": "John", "last_name": "Doe" },
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+```
+</ResponseExample>
+
+Copy the `token` value. You'll use it in MCP config (e.g. in `headers`).
+
+<Tip>
+JWT tokens expire after 7 days by default. Get a new token when it expires.
+</Tip>
+
+## Step 2: Configure Cursor (remote / online)
+
+Cursor configures MCP servers via **mcp.json**. See [Cursor's MCP docs](https://cursor.com/docs/context/mcp). Use the **remote server** config so Cursor connects to SenderLab over the network; no local repo or Bun required.
+
+<Steps>
+<Step title="Choose configuration location">
+  **Project**: `.cursor/mcp.json` in your project root  
+  **Global**: `~/.cursor/mcp.json` (tools in all projects)
+</Step>
+
+<Step title="Add SenderLab as a remote MCP server">
+  Create or edit `mcp.json` and add the server with a **url** and **headers** (no `command`/`args`):
+
+```json
+{
+  "mcpServers": {
+    "senderlab": {
+      "url": "https://api.senderlab.io/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN",
+        "X-Organization-Id": "1"
+      }
+    }
+  }
+}
+```
+
+<Warning>
+Replace `https://api.senderlab.io/mcp` with your SenderLab API base URL + `/mcp` if self‑hosted. Set `Authorization` to `Bearer <token>` from Step 1, and `X-Organization-Id` to your default organization ID.
+</Warning>
+
+<Info>
+**Config interpolation**: You can use `"Authorization": "Bearer ${env:SENDERLAB_JWT}"` and set `SENDERLAB_JWT` in your environment so the token is not stored in the file.
+</Info>
+</Step>
+
+<Step title="Restart Cursor">
+  Restart Cursor (or reload the window) to load the MCP server.
+</Step>
+</Steps>
+
+## Local setup (developers only)
+
+If you run the SenderLab backend locally and want MCP to talk to it via a **local process** (e.g. for development), you can use the **stdio** config instead of `url`:
+
+```json
+{
+  "mcpServers": {
+    "senderlab": {
+      "command": "bun",
+      "args": ["run", "/path/to/backend/src/mcp/server.js"],
+      "env": {
+        "MCP_MODE": "http",
+        "API_BASE_URL": "http://localhost:3000/api",
+        "DOCS_BASE_URL": "http://localhost:3000",
+        "ORGANIZATION_ID": "1",
+        "JWT_TOKEN": "your-jwt-token-here"
+      }
+    }
+  }
+}
+```
+
+This requires Bun and the SenderLab backend repo locally. For normal clients, use the remote **url** config above.
+
+## Step 3: Configure Claude Desktop
+
+If you're using Claude Desktop instead:
+
+<Steps>
+<Step title="Locate Configuration File">
+  Find your Claude Desktop configuration file:
+  
+  <Tabs>
+  <Tab title="macOS">
+    `~/Library/Application Support/Claude/claude_desktop_config.json`
+  </Tab>
+  <Tab title="Windows">
+    `%APPDATA%\Claude\claude_desktop_config.json`
+  </Tab>
+  <Tab title="Linux">
+    `~/.config/Claude/claude_desktop_config.json`
+  </Tab>
+  </Tabs>
+</Step>
+
+<Step title="Add MCP Server">
+  Add the same configuration as shown in the Cursor setup above to your Claude Desktop config file.
+</Step>
+
+<Step title="Restart Claude Desktop">
+  Restart Claude Desktop to load the new configuration.
+</Step>
+</Steps>
+
+## Step 4: Verify Setup
+
+Test that the MCP server is working by asking your AI assistant:
+
+- "List all organizations"
+- "Show me contacts" (uses ORGANIZATION_ID from config)
+- "List contacts in the Newsletter list" (org and list by name)
+
+<Check>
+If the AI assistant can access your SenderLab data, the setup is complete!
+</Check>
+
+## Environment Variables
+
+You can configure the MCP server using environment variables:
+
+<ParamField env="MCP_MODE" type="string" default="http">
+  Operation mode: `http` (default) or `direct`. HTTP mode makes API calls to your backend server.
+</ParamField>
+
+<ParamField env="API_BASE_URL" type="string" default="http://localhost:3000/api">
+  Base URL for your SenderLab backend API. Change this if your backend runs on a different host or port.
+</ParamField>
+
+<ParamField env="DOCS_BASE_URL" type="string" default="http://localhost:3000">
+  Base URL for SenderLab documentation (user-facing). Used by the `fetch_docs_page` tool so the AI can read doc content. Run your docs dev server (e.g. Mintlify) on this URL.
+</ParamField>
+
+<ParamField env="ORGANIZATION_ID" type="string" required="(local only)">
+  For **local/stdio** config: default organization ID for org-scoped tools. For **remote** config, pass `X-Organization-Id` in the `headers` object in mcp.json instead.
+</ParamField>
+
+<ParamField env="JWT_TOKEN" type="string" required>
+  JWT authentication token obtained from logging in to your backend API. Required for all authenticated requests.
+</ParamField>
+
+## Troubleshooting
+
+<AccordionGroup>
+<Accordion title="401 Authentication Errors">
+  **Problem**: Getting 401 Unauthorized errors when using tools.
+
+  **Solutions**:
+  - Verify your JWT token is valid and not expired
+  - Check that the token is correctly set in the `JWT_TOKEN` environment variable
+  - Get a new token by logging in again
+</Accordion>
+
+<Accordion title="Connection Refused">
+  **Problem**: Cannot connect to the backend API.
+
+  **Solutions**:
+  - Ensure your backend server is running (`bun run dev` in the backend directory)
+  - Verify `API_BASE_URL` matches your backend server address
+  - Check that the backend is accessible from where you're running the MCP server
+</Accordion>
+
+<Accordion title="Tool Not Found">
+  **Problem**: AI assistant says the tool doesn't exist.
+
+  **Solutions**:
+  - Cursor: ensure the server is in **mcp.json** (`.cursor/mcp.json` or `~/.cursor/mcp.json`), not in Settings JSON. See [Cursor MCP docs](https://cursor.com/docs/context/mcp).
+  - Restart Cursor (or reload window) after editing mcp.json
+  - Verify the path in `args` is correct and the server file exists
+  - Check that Bun is installed and in your PATH
+  - Open Output → "MCP Logs" in Cursor for connection errors
+</Accordion>
+
+<Accordion title="Testing the Server Manually">
+  You can test the MCP server using the MCP Inspector:
+
+  ```bash
+  npx @modelcontextprotocol/inspector bun run src/mcp/server.js
+  ```
+
+  This opens a web interface where you can test all tools and see responses.
+</Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<Card title="Tools Reference" icon="wrench" href="/ai-tools/mcp-tools">
+  Learn about all available MCP tools and how to use them
+</Card>

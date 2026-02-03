@@ -1,0 +1,52 @@
+---
+title: 'Get Warmup Status'
+description: 'Get the current warmup status and progress'
+---
+
+Get the current warmup status and progress for a sending server. Requires admin role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The sending server ID
+</ParamField>
+
+<RequestExample>
+
+```bash cURL
+curl https://api.senderlab.io/api/organizations/1/sending-servers/1/warmup/status \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "enabled": true,
+    "status": "active",
+    "started_at": "2024-01-01T00:00:00Z",
+    "target_volume": 10000,
+    "duration_days": 30,
+    "current_daily_limit": 250,
+    "days_remaining": 20
+  }
+}
+```
+</ResponseExample>
+
+---
+
+## Rate Limits
+
+Sending servers support configurable rate limits to prevent over-sending and maintain good sender reputation:
+
+- **Daily Limit**: Maximum emails per day
+- **Hourly Limit**: Maximum emails per hour
+- **Per-Minute Limit**: Maximum emails per minute
+
+<Note>
+  Rate limits are enforced automatically. If a limit is reached, emails will be queued and sent when the limit resets.
+</Note>

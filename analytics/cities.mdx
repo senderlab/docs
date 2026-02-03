@@ -1,0 +1,124 @@
+---
+title: "Top Cities Report"
+description: "Understand your local impact with city-level engagement data."
+icon: "map-pin"
+---
+
+The Top Cities report provides granular, local-level insights into where your subscribers are engaging with your emails. This is especially valuable for businesses with physical locations or regional marketing strategies.
+
+## City-Level Engagement
+
+While the Countries report shows broad geographic trends, Cities gives you precise data about which metropolitan areas are most responsive:
+
+| Column | Description |
+|--------|-------------|
+| **City Name** | The municipality where engagement occurred |
+| **Country** | The country (for context when multiple cities share names) |
+| **Opens** | Total email opens from that city |
+| **Clicks** | Total link clicks from that city |
+
+## Accessing the Report
+
+<Tabs>
+  <Tab title="Direct Access">
+    Navigate to **Reports → Top cities** to see all cities across all campaigns and time periods.
+  </Tab>
+  <Tab title="Drill-Down">
+    In the Top Countries report, click on any country name to automatically filter to cities within that region. This is useful when analyzing a specific market.
+  </Tab>
+</Tabs>
+
+## Use Cases
+
+<AccordionGroup>
+  <Accordion icon="store" title="Local Store Marketing">
+    If you operate brick-and-mortar locations, use city data to:
+    
+    - Identify which stores' local audiences are most engaged
+    - Send targeted promotions to underperforming markets
+    - Plan expansion based on email engagement concentration
+  </Accordion>
+
+  <Accordion icon="calendar" title="Event Promotion">
+    When hosting events, conferences, or meetups:
+    
+    - See which cities have the highest concentration of interested subscribers
+    - Prioritize venue selection based on audience density
+    - Send localized event invitations to specific metros
+  </Accordion>
+
+  <Accordion icon="briefcase" title="Territory Sales Management">
+    For B2B or field sales teams:
+    
+    - Assign leads to reps based on city-level engagement
+    - Identify hot markets for in-person follow-ups
+    - Track which territories generate the most pipeline
+  </Accordion>
+</AccordionGroup>
+
+## Regional Campaigns
+
+Combine city-level data with **segmentation** to create hyper-targeted campaigns:
+
+<CodeGroup>
+```text Example Segment
+Create a segment for contacts in "New York City"
+who have opened emails in the last 30 days.
+```
+
+```text Use Case
+Send them content specific to their metro area:
+- Local event invitations
+- Region-specific promotions  
+- Store location information
+```
+</CodeGroup>
+
+<Tip>
+  For retail brands, cross-reference city engagement data with store performance metrics to identify which locations have untapped email subscribers.
+</Tip>
+
+## Date Range Filtering
+
+Use the date range selector to track how engagement shifts across different time periods:
+
+<CardGroup cols={3}>
+  <Card title="Weekly" icon="calendar-week">
+    Identify sudden spikes from news coverage or local events
+  </Card>
+  <Card title="Monthly" icon="calendar">
+    Track seasonal trends by region
+  </Card>
+  <Card title="Quarterly" icon="calendar-range">
+    Measure market penetration over time
+  </Card>
+</CardGroup>
+
+## Data Accuracy
+
+City detection is based on IP geolocation, with accuracy of:
+
+| Location Type | Accuracy |
+|--------------|----------|
+| **Metropolitan areas** | 90-95% |
+| **Smaller cities** | 70-80% |
+| **Rural areas** | Lower (may show nearest major city) |
+
+<Warning>
+  Users on VPNs or corporate networks may appear in their company's headquarters location rather than their actual city.
+</Warning>
+
+<Note>
+  City-level data is aggregated from opens and clicks. For privacy, we do not link individual contacts to specific cities in a way that's exportable or targetable beyond creating segments.
+</Note>
+
+## Learn More
+
+<CardGroup cols={2}>
+  <Card title="Top Countries Report" icon="globe" href="/analytics/countries">
+    View country-level engagement data
+  </Card>
+  <Card title="Geographic Insights" icon="earth" href="/analytics/geographic-insights">
+    Comprehensive location-based analytics guide
+  </Card>
+</CardGroup>

@@ -1,0 +1,80 @@
+---
+title: 'Bulk Create Contacts'
+description: 'Create multiple contacts in a single request'
+---
+
+Create multiple contacts in a single request. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField body="contacts" type="array" required>
+  Array of contact objects to create
+</ParamField>
+
+<ParamField body="list_ids" type="array">
+  Default list IDs to add all contacts to
+</ParamField>
+
+<ParamField body="tag_ids" type="array">
+  Default tag IDs to assign to all contacts
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/contacts/bulk
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/contacts/bulk \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "contacts": [
+      {
+        "email": "contact1@example.com",
+        "first_name": "John",
+        "list_ids": [1]
+      },
+      {
+        "email": "contact2@example.com",
+        "first_name": "Jane",
+        "list_ids": [1]
+      }
+    ],
+    "list_ids": [1],
+    "tag_ids": [1]
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "created": 2,
+    "updated": 0,
+    "errors": []
+  }
+}
+```
+
+If there are errors during bulk creation:
+
+```json Response
+{
+  "data": {
+    "created": 1,
+    "updated": 0,
+    "errors": [
+      {
+        "index": 1,
+        "email": "contact2@example.com",
+        "error": "Contact with this email already exists"
+      }
+    ]
+  }
+}
+```
+</ResponseExample>

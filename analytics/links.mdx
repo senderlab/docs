@@ -1,0 +1,162 @@
+---
+title: "Top Links Report"
+description: "Track your call-to-actions and see which links drive the most engagement."
+icon: "link"
+---
+
+The Top Links report shows which URLs in your emails are being clicked the most, helping you understand what content, offers, or CTAs resonate with your audience.
+
+## What's Tracked
+
+Every link in your email is automatically wrapped with click tracking. When a recipient clicks any link, we record:
+
+<CardGroup cols={2}>
+  <Card title="Destination URL" icon="arrow-up-right-from-square">
+    Where the click leads
+  </Card>
+  <Card title="Total Clicks" icon="mouse-pointer">
+    How many times the link was clicked
+  </Card>
+  <Card title="Unique Clicks" icon="users">
+    How many distinct people clicked it
+  </Card>
+  <Card title="Campaign Source" icon="paper-plane">
+    Which email send contained this link
+  </Card>
+</CardGroup>
+
+## Global vs. Campaign-Specific
+
+<Tabs>
+  <Tab title="Global View">
+    The default **Top Links** report aggregates clicks across all campaigns and automations. Use this to identify:
+    
+    - Your most popular content types (blog posts, product pages, etc.)
+    - Recurring CTAs that always perform well
+    - Links that generate consistent traffic
+  </Tab>
+  
+  <Tab title="Campaign View">
+    When you drill down from the **Campaigns report**, you see link performance for that specific email. This reveals:
+    
+    - Which CTA placement (header, body, footer) gets more clicks
+    - Whether primary or secondary offers perform better
+    - If "unsubscribe" is unusually high (potential content issue)
+  </Tab>
+</Tabs>
+
+## Understanding the Data
+
+Example report output:
+
+| URL | Clicks | Unique |
+|-----|--------|--------|
+| https://yoursite.com/product/widget | 1,240 | 890 |
+| https://yoursite.com/blog/guide-2024 | 650 | 580 |
+| https://yoursite.com/unsubscribe | 120 | 120 |
+
+<AccordionGroup>
+  <Accordion icon="chart-line" title="High clicks, high unique">
+    Popular, well-distributed content reaching many people
+  </Accordion>
+  <Accordion icon="rotate" title="High clicks, low unique">
+    A few power users clicking multiple times
+  </Accordion>
+  <Accordion icon="triangle-exclamation" title="High unsubscribe clicks">
+    Review that email's content or targeting
+  </Accordion>
+</AccordionGroup>
+
+## Content Optimization
+
+Use link performance data to improve your email strategy:
+
+<Steps>
+  <Step title="Improve CTA Placement">
+    If footer links outperform header links, move your primary CTA lower in the email
+  </Step>
+  <Step title="Test Content Themes">
+    Compare engagement on:
+    - Educational content (guides, tutorials)
+    - Product promotions
+    - User-generated content
+    - Company news
+  </Step>
+  <Step title="Refine Copy">
+    If clear, benefit-driven text ("Get 20% Off") outperforms generic links ("Click Here"), apply that lesson to future emails
+  </Step>
+</Steps>
+
+## Special Links
+
+SenderLab automatically tracks several special link types:
+
+<CardGroup cols={2}>
+  <Card title="View in Browser" icon="browser">
+    The `CAMPAIGN_PREVIEW_URL` variable creates a web version. High clicks may indicate rendering issues in email clients.
+  </Card>
+  <Card title="Unsubscribe Link" icon="hand">
+    The `UNSUBSCRIBE_URL` is always tracked. High clicks (>1-2% of sends) signal list hygiene or content issues.
+  </Card>
+</CardGroup>
+
+<Warning>
+  If unsubscribe clicks exceed 1-2% of total sends, review your list hygiene and content relevance immediately.
+</Warning>
+
+## URL Parameters
+
+Links with tracking parameters (UTM, subid, etc.) are tracked separately:
+
+```text Example
+https://yoursite.com/product?utm_source=email&utm_campaign=summer
+https://yoursite.com/product?utm_source=email&utm_campaign=winter
+```
+
+These appear as distinct URLs in the report, allowing you to compare performance of the same destination page across different contexts.
+
+## Click-Through Rate (CTR)
+
+Calculate the click-through rate for a specific link:
+
+```text Formula
+CTR = (Unique Clicks on Link / Total Recipients) × 100
+```
+
+Compare CTRs across different:
+
+<CardGroup cols={2}>
+  <Card title="Design Elements" icon="palette">
+    CTA button colors or styles
+  </Card>
+  <Card title="Positioning" icon="arrows-up-down">
+    Link positions in the email
+  </Card>
+  <Card title="Copy Variations" icon="pen">
+    Anchor text and messaging
+  </Card>
+  <Card title="Content Types" icon="grid">
+    Product links vs. educational content
+  </Card>
+</CardGroup>
+
+## Link Preview
+
+<Note>
+  For security and transparency, SenderLab displays the final destination URL in the report, not the tracking redirect. This helps you quickly identify which pages are being visited.
+</Note>
+
+<Warning>
+  Clicks are tracked for up to **90 days** after an email is sent. After that window, links continue to work but are no longer counted in the report.
+</Warning>
+
+## Learn More
+
+<CardGroup cols={2}>
+  <Card title="Tracking Links Guide" icon="link" href="/guides/tracking-links">
+    How to add tracking parameters to your links
+  </Card>
+  <Card title="Campaign Performance" icon="chart-bar" href="/analytics/campaign-reports">
+    Compare campaign-level metrics
+  </Card>
+</CardGroup>

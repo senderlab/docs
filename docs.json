@@ -1,0 +1,341 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "docs.senderlab.io",
+  "colors": {
+    "primary": "#16A34A",
+    "light": "#07C983",
+    "dark": "#15803D"
+  },
+  "favicon": "/favicon.svg",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Getting started",
+            "pages": [
+              "index",
+              "quickstart",
+              "development"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "essentials/settings",
+              "essentials/navigation"
+            ]
+          },
+          {
+            "group": "Campaigns & templates",
+            "pages": [
+              "guides/ab-testing",
+              "guides/tracking-links",
+              "guides/tracking-domains",
+              "guides/cloudflare-api-token"
+            ]
+          },
+          {
+            "group": "Billing",
+            "pages": [
+              "billing/overview",
+              "billing/how-we-calculate"
+            ]
+          },
+          {
+            "group": "Sending",
+            "pages": [
+              "sending/overview",
+              {
+                "group": "Sending rules",
+                "pages": [
+                  "sending/sending-rules",
+                  "sending/rate-limiting"
+                ]
+              },
+              {
+                "group": "How it works",
+                "pages": [
+                  "sending/email-pipeline-v2"
+                ]
+              },
+              "sending/feedback-loops"
+            ]
+          },
+          {
+            "group": "Automations",
+            "pages": [
+              "automations/overview",
+              {
+                "group": "Triggers",
+                "pages": [
+                  "automations/triggers/overview",
+                  "automations/triggers/contact-subscribed",
+                  "automations/triggers/tag-added",
+                  "automations/triggers/tag-removed",
+                  "automations/triggers/contact-updated",
+                  "automations/triggers/segment-match",
+                  "automations/triggers/segment-event",
+                  "automations/triggers/custom-field-added",
+                  "automations/triggers/email-sent",
+                  "automations/triggers/webhook"
+                ]
+              },
+              {
+                "group": "Tasks",
+                "pages": [
+                  "automations/tasks/overview",
+                  "automations/tasks/continue-if",
+                  "automations/tasks/wait-for",
+                  "automations/tasks/end",
+                  "automations/tasks/segment-check",
+                  "automations/tasks/list-check",
+                  "automations/tasks/custom-field-check",
+                  "automations/tasks/trigger-journey",
+                  "automations/tasks/end-journey",
+                  "automations/tasks/split-test",
+                  "automations/tasks/add-tag",
+                  "automations/tasks/remove-tag",
+                  "automations/tasks/add-to-list",
+                  "automations/tasks/remove-from-list",
+                  "automations/tasks/update-contact",
+                  "automations/tasks/update-custom-field",
+                  "automations/tasks/send-email",
+                  "automations/tasks/call-webhook"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Analytics & Reports",
+            "pages": [
+              "analytics/overview",
+              {
+                "group": "Preset Reports",
+                "pages": [
+                  "analytics/campaign-reports",
+                  "analytics/conversions",
+                  "analytics/countries",
+                  "analytics/cities",
+                  "analytics/links",
+                  "analytics/tracking-ids"
+                ]
+              },
+              {
+                "group": "Advanced",
+                "pages": [
+                  "analytics/custom-reports",
+                  "analytics/geographic-insights"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Writing content",
+            "pages": [
+              "essentials/documentation-writing",
+              "essentials/markdown",
+              "essentials/code",
+              "essentials/images",
+              "essentials/reusable-snippets"
+            ]
+          },
+          {
+            "group": "AI tools",
+            "pages": [
+              "ai-tools/mcp-overview",
+              "ai-tools/mcp-setup",
+              "ai-tools/mcp-tools",
+              "ai-tools/cursor",
+              "ai-tools/claude-code",
+              "ai-tools/windsurf"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API reference",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "api-reference/introduction",
+              "api-reference/authentication",
+              "api-reference/errors"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              {
+                "group": "Organizations",
+                "pages": [
+                  "api-reference/endpoints/organizations-overview",
+                  "api-reference/endpoints/organizations-list",
+                  "api-reference/endpoints/organizations-get",
+                  "api-reference/endpoints/organizations-create",
+                  "api-reference/endpoints/organizations-update",
+                  "api-reference/endpoints/organizations-delete",
+                  "api-reference/endpoints/organizations-members",
+                  "api-reference/endpoints/organizations-invite"
+                ]
+              },
+              {
+                "group": "Lists",
+                "pages": [
+                  "api-reference/endpoints/lists-overview",
+                  "api-reference/endpoints/lists-list",
+                  "api-reference/endpoints/lists-get",
+                  "api-reference/endpoints/lists-create",
+                  "api-reference/endpoints/lists-update",
+                  "api-reference/endpoints/lists-delete",
+                  "api-reference/endpoints/lists-stats"
+                ]
+              },
+              {
+                "group": "Contacts",
+                "pages": [
+                  "api-reference/endpoints/contacts-overview",
+                  "api-reference/endpoints/contacts-list",
+                  "api-reference/endpoints/contacts-get",
+                  "api-reference/endpoints/contacts-create",
+                  "api-reference/endpoints/contacts-update",
+                  "api-reference/endpoints/contacts-delete",
+                  "api-reference/endpoints/contacts-bulk",
+                  "api-reference/endpoints/contacts-add-to-lists",
+                  "api-reference/endpoints/contacts-remove-from-list",
+                  "api-reference/endpoints/contacts-add-tags",
+                  "api-reference/endpoints/contacts-remove-tag",
+                  "api-reference/endpoints/contacts-export"
+                ]
+              },
+              {
+                "group": "Tags",
+                "pages": [
+                  "api-reference/endpoints/tags-overview",
+                  "api-reference/endpoints/tags-list",
+                  "api-reference/endpoints/tags-get",
+                  "api-reference/endpoints/tags-create",
+                  "api-reference/endpoints/tags-update",
+                  "api-reference/endpoints/tags-delete",
+                  "api-reference/endpoints/tags-contacts"
+                ]
+              },
+              {
+                "group": "Automations",
+                "pages": [
+                  "api-reference/endpoints/automations-overview",
+                  "api-reference/endpoints/automations-list",
+                  "api-reference/endpoints/automations-get",
+                  "api-reference/endpoints/automations-create",
+                  "api-reference/endpoints/automations-update",
+                  "api-reference/endpoints/automations-delete",
+                  "api-reference/endpoints/automations-activate",
+                  "api-reference/endpoints/automations-pause",
+                  "api-reference/endpoints/automations-stats"
+                ]
+              },
+              {
+                "group": "Campaigns",
+                "pages": [
+                  "api-reference/endpoints/campaigns-overview",
+                  "api-reference/endpoints/campaigns-list",
+                  "api-reference/endpoints/campaigns-get",
+                  "api-reference/endpoints/campaigns-create",
+                  "api-reference/endpoints/campaigns-update",
+                  "api-reference/endpoints/campaigns-delete",
+                  "api-reference/endpoints/campaigns-send",
+                  "api-reference/endpoints/campaigns-schedule",
+                  "api-reference/endpoints/campaigns-stats",
+                  "api-reference/endpoints/campaigns-pause",
+                  "api-reference/endpoints/campaigns-resume",
+                  "api-reference/endpoints/campaigns-cancel",
+                  "api-reference/endpoints/campaigns-duplicate"
+                ]
+              },
+              {
+                "group": "Sending Domains",
+                "pages": [
+                  "api-reference/endpoints/sending-domains-overview",
+                  "api-reference/endpoints/sending-domains-list",
+                  "api-reference/endpoints/sending-domains-get",
+                  "api-reference/endpoints/sending-domains-create",
+                  "api-reference/endpoints/sending-domains-update",
+                  "api-reference/endpoints/sending-domains-delete",
+                  "api-reference/endpoints/sending-domains-generate-dkim",
+                  "api-reference/endpoints/sending-domains-dns-records",
+                  "api-reference/endpoints/sending-domains-verify"
+                ]
+              },
+              {
+                "group": "Sending Servers",
+                "pages": [
+                  "api-reference/endpoints/sending-servers-overview",
+                  "api-reference/endpoints/sending-servers-list",
+                  "api-reference/endpoints/sending-servers-get",
+                  "api-reference/endpoints/sending-servers-create",
+                  "api-reference/endpoints/sending-servers-update",
+                  "api-reference/endpoints/sending-servers-delete",
+                  "api-reference/endpoints/sending-servers-test",
+                  "api-reference/endpoints/sending-servers-warmup-start",
+                  "api-reference/endpoints/sending-servers-warmup-stop",
+                  "api-reference/endpoints/sending-servers-warmup-status"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Documentation",
+          "href": "https://mintlify.com/docs",
+          "icon": "book-open-cover"
+        },
+        {
+          "anchor": "Blog",
+          "href": "https://mintlify.com/blog",
+          "icon": "newspaper"
+        }
+      ]
+    }
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Support",
+        "href": "mailto:support@senderlab.io"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Dashboard",
+      "href": "https://app.senderlab.io"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/senderlab"
+    }
+  }
+}

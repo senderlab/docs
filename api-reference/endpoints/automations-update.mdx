@@ -1,0 +1,42 @@
+---
+title: 'Update Automation'
+description: 'Update automation details'
+---
+
+Update automation details. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The automation ID
+</ParamField>
+
+<RequestExample>
+```bash Request
+PUT /api/organizations/:orgId/automations/:id
+```
+
+```bash cURL
+curl -X PUT https://api.senderlab.io/api/organizations/1/automations/1 \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Updated Welcome Series",
+    "description": "Updated description"
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "name": "Updated Welcome Series",
+    "updated_at": "2024-01-02T00:00:00Z"
+  }
+}
+```
+</ResponseExample>

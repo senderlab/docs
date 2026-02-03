@@ -1,0 +1,21 @@
+---
+title: 'Custom Field Added'
+description: 'Start an automation when a custom field is added or changed on a contact.'
+icon: 'input-text'
+---
+
+The automation starts **when a custom field is added or changed** on a contact. You can limit it to a specific field name so the automation only runs when that field is set or updated.
+
+## When it runs
+
+- A custom field is added or updated on a contact (e.g. via the app, API, or another automation).
+- If you set **Which field** in the trigger config, the automation runs only when that field is added or changed. Otherwise it may run for any custom-field change, depending on your builder options.
+
+## What you can choose in the builder
+
+- **Field name (optional)** — The name of the custom field to watch. The automation runs only when this field is added or changed. Leave unset to run for any custom field change, if the builder allows.
+
+## Typical use cases
+
+- React when a field like “purchase_date” or “plan” is set (e.g. post-purchase or plan-change flows).
+- Trigger different automations for different custom fields (e.g. one for “signup_source,” one for “lead_score”).

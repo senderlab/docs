@@ -1,0 +1,88 @@
+---
+title: 'Update Contact'
+description: 'Update contact details'
+---
+
+Update contact details. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="string" required>
+  The contact ID
+</ParamField>
+
+<ParamField body="email" type="string">
+  Contact email address
+</ParamField>
+
+<ParamField body="first_name" type="string">
+  Contact first name
+</ParamField>
+
+<ParamField body="last_name" type="string">
+  Contact last name
+</ParamField>
+
+<ParamField body="phone" type="string">
+  Contact phone number
+</ParamField>
+
+<ParamField body="custom_fields" type="object">
+  Object containing custom field values
+</ParamField>
+
+<ParamField body="status" type="string">
+  Contact status: `subscribed` or `unsubscribed`
+</ParamField>
+
+<RequestExample>
+```bash Request
+PUT /api/organizations/:orgId/contacts/:id
+```
+
+```bash cURL
+curl -X PUT https://api.senderlab.io/api/organizations/1/contacts/1 \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "first_name": "Updated Name",
+    "custom_fields": {
+      "company": "New Company"
+    }
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "email": "contact@example.com",
+    "first_name": "Updated Name",
+    "last_name": "Smith",
+    "phone": "+1234567890",
+    "status": "subscribed",
+    "list_ids": [1, 2],
+    "lists": [
+      {"id": 1, "name": "Product A Newsletter"},
+      {"id": 2, "name": "Product B Newsletter"}
+    ],
+    "tag_ids": [1],
+    "tags": [
+      {"id": 1, "name": "VIP", "color": "#FF5733"}
+    ],
+    "custom_fields": {
+      "company": "New Company",
+      "position": "Manager"
+    },
+    "subscribed_at": "2024-01-01T00:00:00Z",
+    "unsubscribed_at": null,
+    "created_at": "2024-01-01T00:00:00Z",
+    "updated_at": "2024-01-02T00:00:00Z"
+  }
+}
+```
+</ResponseExample>

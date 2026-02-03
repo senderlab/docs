@@ -1,0 +1,23 @@
+---
+title: 'End'
+description: 'End the automation for this contact.'
+icon: 'flag-checkered'
+---
+
+**End** stops the automation for this contact. No further steps run. You can optionally set a reason or final status (e.g. completed vs cancelled).
+
+## What it does
+
+- Marks the automation as finished for this contact.
+- The contact does not continue to any other steps. Use **End** when you want to explicitly stop the flow (e.g. after a “unsubscribe” path or when the journey is complete).
+
+## What you set in the builder
+
+- **Reason (optional)** — A short note for your own reference (e.g. “Completed welcome series” or “Unsubscribed”).
+- **Status (optional)** — Usually “completed” or “cancelled.” Affects how the contact is counted in automation stats.
+
+## Typical use cases
+
+- End the flow after a final email or action (e.g. “Welcome series complete”).
+- End one path of a branch (e.g. “No” path ends here; “Yes” path continues).
+- Mark the contact as cancelled when they unsubscribe or no longer qualify.

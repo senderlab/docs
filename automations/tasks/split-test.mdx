@@ -1,0 +1,26 @@
+---
+title: 'Split Test'
+description: 'Split contacts into different paths by percentage (e.g. A/B testing).'
+icon: 'chart-pie'
+---
+
+**Split Test** sends contacts down different paths based on percentages you set (e.g. 50% path A, 50% path B). Use it for A/B testing subject lines, content, or timing within an automation.
+
+## What it does
+
+- Assigns each contact to one of several variants (paths) so that the share of contacts in each path matches the percentages you set (e.g. 50% / 50% or 33% / 33% / 34%).
+- The contact continues only down the path they’re assigned to. You connect the next steps to each variant.
+
+## What you set in the builder
+
+- **Variants** — Each variant has a **name** (e.g. A, B) and a **percentage** (e.g. 50). Percentages should add up to 100. You can have 2 or more variants.
+- **Reset counter (optional)** — If available, use this when you want to restart the test (e.g. after changing the flow). Otherwise the system keeps distributing contacts so percentages hold over time.
+
+## How branching works
+
+- Each variant is an output. Connect the next step(s) to each variant (e.g. variant A → Email A, variant B → Email B).
+- Contacts are distributed so that over time the share in each path matches the configured percentages.
+
+<Tip>
+Use **Split Test** to test different emails or delays in the same automation (e.g. 50% get email A, 50% get email B) and compare performance.
+</Tip>

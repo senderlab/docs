@@ -1,0 +1,142 @@
+---
+title: 'Update Contact Lifetime Value'
+description: 'Update contact lifetime value (LTV) for financial tracking'
+---
+
+Update a contact's lifetime value (LTV). This endpoint supports adding, subtracting, or setting the LTV value. Useful for tracking customer revenue and financial metrics for SaaS companies.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="string" required>
+  The contact ID
+</ParamField>
+
+<ParamField body="amount" type="number" required>
+  The amount to add, subtract, or set
+</ParamField>
+
+<ParamField body="operation" type="string">
+  Operation type: `set`, `add`, or `subtract` (default: `add`)
+</ParamField>
+
+<ParamField body="transaction_amount" type="number">
+  Optional transaction amount for calculating average order value (AOV)
+</ParamField>
+
+<ParamField body="update_purchase_dates" type="boolean">
+  Whether to update first_purchase_at and last_purchase_at timestamps (default: `true`)
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/contacts/:id/lifetime-value
+```
+
+```bash cURL - Add Revenue
+curl -X POST https://api.senderlab.io/api/organizations/1/contacts/123/lifetime-value \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "amount": 99.99,
+    "operation": "add",
+    "transaction_amount": 99.99,
+    "update_purchase_dates": true
+  }'
+```
+
+```bash cURL - Set LTV
+curl -X POST https://api.senderlab.io/api/organizations/1/contacts/123/lifetime-value \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "amount": 500.00,
+    "operation": "set"
+  }'
+```
+
+```bash cURL - Refund/Chargeback
+curl -X POST https://api.senderlab.io/api/organizations/1/contacts/123/lifetime-value \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "amount": 50.00,
+    "operation": "subtract"
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 123,
+    "email": "customer@example.com",
+    "first_name": "John",
+    "last_name": "Doe",
+    "status": "subscribed",
+    "lifetime_value": 199.98,
+    "average_order_value": 99.99,
+    "transaction_count": 2,
+    "first_purchase_at": "2024-01-15T10:30:00Z",
+    "last_purchase_at": "2024-02-20T14:45:00Z",
+    "monthly_recurring_revenue": null,
+    "customer_acquisition_cost": null,
+    "customer_status": "customer",
+    "custom_fields": {},
+    "list_ids": [1, 2],
+    "tag_ids": [1],
+    "subscribed_at": "2024-01-01T00:00:00Z",
+    "created_at": "2024-01-01T00:00:00Z",
+    "updated_at": "2024-02-20T14:45:00Z"
+  }
+}
+```
+</ResponseExample>
+
+## Financial Fields
+
+When updating LTV, the following fields are automatically managed:
+
+- **lifetime_value**: Total revenue from this contact
+- **average_order_value**: Calculated as `lifetime_value / transaction_count`
+- **transaction_count**: Incremented when using `add` operation
+- **first_purchase_at**: Set on first transaction (if `update_purchase_dates` is true)
+- **last_purchase_at**: Updated on each transaction (if `update_purchase_dates` is true)
+
+## Use Cases
+
+### Recording a Purchase
+```json
+{
+  "amount": 99.99,
+  "operation": "add",
+  "transaction_amount": 99.99,
+  "update_purchase_dates": true
+}
+```
+
+### Setting LTV Manually
+```json
+{
+  "amount": 500.00,
+  "operation": "set"
+}
+```
+
+### Processing a Refund
+```json
+{
+  "amount": 50.00,
+  "operation": "subtract"
+}
+```
+
+## Notes
+
+- Requires **member** role or higher
+- The operation is atomic and logged in activity logs
+- If `transaction_amount` is provided, it's used for AOV calculation
+- If `update_purchase_dates` is `true`, purchase timestamps are automatically updated
+- Negative LTV values are prevented (minimum is 0)

@@ -1,0 +1,39 @@
+---
+title: 'Delete Automation'
+description: 'Delete an automation'
+---
+
+Delete an automation. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The automation ID
+</ParamField>
+
+<Warning>
+  This action cannot be undone. The automation and all associated data will be permanently deleted.
+</Warning>
+
+<RequestExample>
+```bash Request
+DELETE /api/organizations/:orgId/automations/:id
+```
+
+```bash cURL
+curl -X DELETE https://api.senderlab.io/api/organizations/1/automations/1 \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "success": true
+  }
+}
+```
+</ResponseExample>

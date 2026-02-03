@@ -1,0 +1,27 @@
+---
+title: 'Continue If'
+description: 'Evaluate a condition and branch the automation flow (Yes or No path).'
+icon: 'code-branch'
+---
+
+**Continue If** evaluates a condition and sends the contact down the **Yes** path if the condition is true, or the **No** path if it’s false. Use it to branch your automation (e.g. “if they have tag X, send email A; otherwise send email B”).
+
+## What it does
+
+- Evaluates a field (e.g. a standard field or a custom field) against a condition and value you set.
+- The contact continues to the step connected to **Yes** if the condition is true, or **No** if it’s false.
+
+## What you set in the builder
+
+- **Field** — The field to evaluate (e.g. `contact.status`, `contact.custom_fields.plan`). You can reference standard or custom fields.
+- **Condition** — The comparison (e.g. is, is not, contains, is empty, is greater than, has tag, in list). The list of options depends on your account.
+- **Value** — The value to compare against. Not needed for conditions like “is empty” or “exists.”
+
+## How branching works
+
+- **Yes** — The condition is true. Connect the next step(s) to the Yes output.
+- **No** — The condition is false. Connect the next step(s) to the No output.
+
+<Tip>
+Use **Continue If** to personalize the flow (e.g. different emails for different plans or segments) or to skip steps when a condition isn’t met.
+</Tip>

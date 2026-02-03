@@ -1,0 +1,23 @@
+---
+title: 'Contact Updated'
+description: 'Start an automation when a contact’s fields are updated.'
+icon: 'user-pen'
+---
+
+The automation starts **when a contact is updated** (e.g. a standard or custom field changes). You can narrow it so it only runs when specific fields change or when the contact is in certain segments.
+
+## When it runs
+
+- A contact’s data is updated (e.g. name, email, or custom fields) via the app, API, or another automation.
+- If you set **Which fields** in the trigger config, the automation runs only when one of those fields changes.
+- If you set **Which segments** in the trigger config, the automation runs only when the contact is in at least one of those segments at the time of the update.
+
+## What you can choose in the builder
+
+- **Fields (optional)** — Limit to specific fields. The automation runs only when one of these fields changes. Leave unset to run on any contact update.
+- **Segments (optional)** — Limit to contacts who are in at least one of these segments when the update happens.
+
+## Typical use cases
+
+- React when a custom field like “plan” or “lifecycle_stage” changes (e.g. upgrade/downgrade flows).
+- Run only when a contact in a “VIP” or “at-risk” segment is updated.

@@ -1,0 +1,49 @@
+---
+title: 'Add Tags to Contact'
+description: 'Add one or more tags to a contact'
+---
+
+Add one or more tags to a contact. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="string" required>
+  The contact ID
+</ParamField>
+
+<ParamField body="tag_ids" type="array">
+  Array of tag IDs to add to the contact
+</ParamField>
+
+<ParamField body="tag_names" type="array">
+  Array of tag names to add to the contact (tags will be created if they don't exist)
+</ParamField>
+
+<Note>
+  Either `tag_ids` or `tag_names` (or both) must be provided. At least one is required.
+</Note>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/contacts/:id/tags
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/contacts/1/tags \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tag_ids": [1, 2]
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "message": "Tags added to contact successfully"
+}
+```
+</ResponseExample>

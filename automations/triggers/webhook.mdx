@@ -1,0 +1,118 @@
+---
+title: 'Webhook'
+description: 'Start an automation by sending a POST request to a unique URL. Identify the contact by email or contact_id.'
+icon: 'webhook'
+---
+
+The automation starts **when you send an HTTP POST** to the automation’s unique webhook URL. You identify the contact by **email** or **contact_id** in the request body. This is ideal for starting automations from your app, checkout, CRM, or any external system.
+
+## Get your webhook URL
+
+1. In **Automations**, open the automation in the builder.
+2. Set the first step to **Webhook** (trigger).
+3. **Save** the automation (draft or publish). The unique URL appears in the step config panel.
+4. Copy the URL (e.g. `https://your-domain.com/api/webhooks/automation/abc123...`).
+
+The URL uses a secret code, not the automation ID, so it cannot be guessed.
+
+---
+
+## Endpoint
+
+**Public (no authentication):**
+
+```
+POST /api/webhooks/automation/:code
+Content-Type: application/json
+```
+
+| Item | Description |
+|------|-------------|
+| `:code` | The 32-character webhook code from the builder. |
+| Body | JSON with **either** `email` or `contact_id`. |
+
+---
+
+## Identify the contact
+
+### By email
+
+Send `email` in the body. If no contact exists in the organization, one is created and the automation runs for that contact.
+
+```json
+{
+  "email": "contact@example.com"
+}
+```
+
+### By contact ID
+
+Send `contact_id` for an existing contact in the same organization.
+
+```json
+{
+  "contact_id": 12345
+}
+```
+
+### With extra data
+
+Any extra fields are passed into the automation as trigger data (e.g. for merge fields in emails):
+
+```json
+{
+  "email": "jane@example.com",
+  "first_name": "Jane",
+  "source": "checkout"
+}
+```
+
+---
+
+## Example requests
+
+### cURL (by email)
+
+```bash
+curl -X POST https://your-domain.com/api/webhooks/automation/YOUR_WEBHOOK_CODE \
+  -H "Content-Type: application/json" \
+  -d '{"email": "contact@example.com"}'
+```
+
+### cURL (by contact ID)
+
+```bash
+curl -X POST https://your-domain.com/api/webhooks/automation/YOUR_WEBHOOK_CODE \
+  -H "Content-Type: application/json" \
+  -d '{"contact_id": 12345}'
+```
+
+### JavaScript (fetch)
+
+```javascript
+const response = await fetch('https://your-domain.com/api/webhooks/automation/YOUR_WEBHOOK_CODE', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ email: 'contact@example.com' })
+});
+// 202 = success
+```
+
+---
+
+## Response
+
+| Status | Meaning |
+|--------|--------|
+| **202 Accepted** | Automation triggered. Body: `{"success": true, "message": "Automation triggered"}`. |
+| **400 Bad Request** | Invalid body, contact not found, or automation not active. |
+| **404 Not Found** | Unknown webhook code. |
+| **500 Internal Server Error** | Server error. |
+
+---
+
+## Requirements
+
+- The automation must be **active** (published).
+- The first step of the automation must be the **Webhook** trigger.
+- The contact must belong to the same organization as the automation (or use `email` to create one).

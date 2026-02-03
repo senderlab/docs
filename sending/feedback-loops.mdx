@@ -1,0 +1,102 @@
+---
+title: "Feedback Loops (FBL)"
+description: "How spam complaints are processed and how to set up FBL for your domains"
+icon: "envelope-circle-check"
+---
+
+A **feedback loop (FBL)** is when an ISP (Gmail, Yahoo, Outlook, etc.) sends you a copy of a spam complaint when a recipient marks your email as spam. SenderLab can receive and process these complaints automatically: it adds the complained address to your **global suppression list** and unsubscribes the contact from all lists so you never email them again.
+
+---
+
+## Why It Matters
+
+- **Protects deliverability** – Sending to people who marked you as spam hurts your reputation and can lead to throttling or blocking.
+- **Keeps complaint rates low** – Many providers (e.g. Yahoo) require complaint rates below a threshold (e.g. 0.3%).
+- **Automatic** – Once set up, complaints are processed without manual work; complainers are suppressed and unsubscribed.
+
+---
+
+## How SenderLab Handles Complaints
+
+When a complaint is received (via your FBL inbox or SenderLab’s shared FBL address):
+
+1. The complained **recipient email** is added to your **organization’s global suppression list** (so they are never sent campaigns or automation emails again).
+2. If that email exists as a **contact**, they are **unsubscribed from all lists** and the complaint is recorded (e.g. `fbl_complaint_at` in custom fields).
+3. The complaint is **logged** in activity logs for reporting and auditing.
+
+Manual “report spam” links in your emails trigger the same behavior (suppression + full unsubscribe).
+
+---
+
+## Setup Options
+
+### Option 1: System-wide FBL (recommended if offered)
+
+If SenderLab provides a **shared FBL address** (e.g. `fbl@senderlab.io`):
+
+- You **do not** create an FBL server or IMAP mailbox in the app.
+- In each ISP’s tool (Gmail Postmaster Tools, Yahoo Complaint Feedback Loop, etc.), you register **that shared address** as the destination for complaint reports for your sending domains.
+- All complaints go to SenderLab’s inbox; SenderLab attributes each complaint to your organization using the **Feedback-ID** header (added automatically to all outbound mail) and applies suppression and unsubscribe to your account.
+
+**Steps:**
+
+1. Get the shared FBL address from SenderLab (documentation or support).
+2. For each ISP you care about (see [ISP-specific steps](#isp-specific-steps)), add your sending domain and set the complaint feedback address to the shared FBL address.
+3. Ensure your domains have **DKIM** and **SPF** set up (required for FBL and for Gmail). SenderLab adds the **Feedback-ID** header automatically to outbound mail for attribution.
+
+### Option 2: Your own FBL server (per organization)
+
+If you prefer to use your own mailbox to receive complaints:
+
+1. **Create an FBL server** in SenderLab: **Settings → Feedback Loops → Add FBL Server**. Enter the IMAP host, port, encryption, username, and password for a mailbox that will **only** receive FBL/ARF complaint emails.
+2. **Register that mailbox’s email address** with each ISP (Gmail Postmaster Tools, Yahoo complaint feedback loop, etc.) as the destination for complaint reports for your sending domains.
+3. Optionally **link the FBL server** to sending servers or sender identities so it’s clear which server/identity is associated with that inbox (the worker still processes all active FBL servers).
+
+The FBL worker runs continuously and polls your FBL server(s); when it finds new ARF complaint emails, it processes them and adds the recipient to your global suppression list and unsubscribes the contact.
+
+---
+
+## ISP-specific steps
+
+### Gmail
+
+- Use [Google Postmaster Tools](https://postmaster.google.com/) for your sending domain.
+- **Verify your domain** (DKIM/SPF and any required DNS).
+- Gmail requires a consistent **Feedback-ID** header; SenderLab adds this automatically.
+- In Postmaster Tools, configure the complaint feedback address to point either to SenderLab’s shared FBL address or to your own FBL mailbox address.
+
+### Yahoo
+
+- Register at [Yahoo Complaint Feedback Loop](https://senders.yahooinc.com/complaint-feedback-loop/) (or the current URL Yahoo provides).
+- Domain verification and DKIM/SPF are required; approval can take several days.
+- Set the complaint destination to your FBL address (shared or your own).
+
+### Outlook / Microsoft
+
+- Complaints are often sent automatically when users mark mail as spam; standard ARF format.
+- Register or configure the complaint feedback address for your domain where Microsoft provides it (e.g. SNDS or their postmaster tools), and point it to your FBL address.
+
+---
+
+## Prerequisites
+
+- **DKIM** and **SPF** configured for your sending domains (required for FBL and for Gmail).
+- **Feedback-ID** – SenderLab adds this automatically to all outbound emails so Gmail and system-wide FBL attribution work correctly.
+- A dedicated mailbox for FBL (if using your own FBL server) that receives **only** complaint reports, to avoid parsing non-ARF mail.
+
+---
+
+## Where to see it in the app
+
+- **Settings → Feedback Loops** – List and create FBL servers (when using your own mailbox).
+- **Sender Identity** and **Sending Server** forms – Option to select an FBL server for that identity/server (when using per-org FBL).
+- **Activity logs** – Complaints are logged with contact, email, feedback type, and timestamp.
+- **Suppression list** – Complained addresses appear in your global suppression list with reason `spam_complaint` and source `fbl_server`.
+
+---
+
+## Summary
+
+- FBL complaints are processed automatically: **global suppression** + **unsubscribe** + **activity log**.
+- Use **system-wide FBL** (register SenderLab’s shared address with each ISP) or **your own FBL server** (IMAP mailbox + Settings → Feedback Loops).
+- Set up **DKIM/SPF** and use **Feedback-ID** (added by SenderLab); then register your FBL address with Gmail, Yahoo, and others as needed.

@@ -1,0 +1,37 @@
+---
+title: 'Delete List'
+description: 'Delete a list'
+---
+
+Delete a list. Requires admin role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The list ID
+</ParamField>
+
+<Warning>
+  This action cannot be undone. The list and all associated data will be permanently deleted.
+</Warning>
+
+<RequestExample>
+```bash Request
+DELETE /api/organizations/:orgId/lists/:id
+```
+
+```bash cURL
+curl -X DELETE https://api.senderlab.io/api/organizations/1/lists/1 \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "message": "List deleted successfully"
+}
+```
+</ResponseExample>

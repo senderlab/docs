@@ -1,0 +1,43 @@
+---
+title: 'Get Campaign Statistics'
+description: 'Retrieve statistics for a campaign'
+---
+
+Retrieve statistics for a campaign, including delivery rates, open rates, click rates, and engagement metrics.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The campaign ID
+</ParamField>
+
+<RequestExample>
+
+```bash cURL
+curl https://api.senderlab.io/api/organizations/1/campaigns/1/stats \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "total_recipients": 1250,
+    "sent": 1250,
+    "delivered": 1200,
+    "bounced": 50,
+    "opened": 800,
+    "clicked": 400,
+    "unsubscribed": 10,
+    "complained": 2,
+    "open_rate": 66.67,
+    "click_rate": 33.33,
+    "bounce_rate": 4.0,
+    "unsubscribe_rate": 0.83
+  }
+}
+```
+</ResponseExample>

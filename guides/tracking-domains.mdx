@@ -1,0 +1,108 @@
+---
+title: 'Tracking domain setup'
+description: 'Add and verify a custom tracking domain so click and open tracking links use your domain instead of the default'
+icon: 'globe'
+---
+
+A **tracking domain** is the domain that appears in your email tracking links (opens and clicks). By default, SenderLab uses its own domain. Adding your own tracking domain (e.g. `track.yourdomain.com`) keeps links on your brand and can help with deliverability and trust.
+
+<Info>
+**Validation is handled by Cloudflare.** SenderLab uses Cloudflare Custom Hostnames for SaaS. When your DNS is correct, Cloudflare verifies ownership and issues SSL automatically—usually within a few minutes. You do not need to run your own web server or certificates.
+</Info>
+
+---
+
+## Add a tracking domain
+
+1. In the app, go to **Settings** → **Tracking domains** (or your organization’s tracking domains page).
+2. Click **Add tracking domain**.
+3. Enter the full hostname you want to use, e.g.:
+   - **Subdomain (recommended):** `track.yourdomain.com`, `links.yourdomain.com`, `click.yourdomain.com`
+   - **Apex (root):** `yourdomain.com` (many DNS providers do not allow CNAME at root; a subdomain is easier)
+4. Save. SenderLab will create the hostname with Cloudflare and show you the DNS records to add.
+
+---
+
+## Add the DNS records
+
+After adding the domain, the app shows two records. Add them **exactly** as shown at your DNS provider.
+
+### 1. TXT record (ownership)
+
+- **Type:** TXT  
+- **Name/Host:** Use the value shown (e.g. `_cf-custom-hostname.track` for the zone `yourdomain.com`)  
+- **Value:** The value shown (from Cloudflare)
+
+This proves you control the domain. Cloudflare uses it for pre-validation.
+
+### 2. CNAME record (routing)
+
+- **Type:** CNAME  
+- **Name/Host:**  
+  - **Subdomain (e.g. track.yourdomain.com):** use only the subdomain part, e.g. `track` (not the full hostname).  
+  - **Apex (yourdomain.com):** use `@` or “root” if your provider supports it; otherwise use a subdomain.  
+- **Value/Target:** The platform domain shown (e.g. `tracksenderlab.io`)
+
+<Warning>
+**Use the Host/Name exactly as shown.** For `track.yourdomain.com`, the CNAME **name** must be `track`, not `track.yourdomain.com`. Using the full hostname in the name field is a common mistake and will break validation.
+</Warning>
+
+---
+
+## If you use Cloudflare DNS
+
+If your domain’s DNS is managed by **Cloudflare** (or you use Cloudflare as DNS):
+
+- Set **both** the TXT and CNAME records to **“DNS only”** (gray cloud).
+- **Do not** set them to **“Proxied”** (orange cloud).
+
+Proxying these records can cause validation to fail because Cloudflare Custom Hostnames expects direct DNS, not double proxy.
+
+<Tip>
+In Cloudflare DNS: after adding the record, click the cloud icon so it is gray (DNS only), not orange (Proxied).
+</Tip>
+
+---
+
+## Subdomain vs apex
+
+| Setup | Example | CNAME name to use | Notes |
+|-------|---------|-------------------|--------|
+| **Subdomain** | `track.yourdomain.com` | `track` | Recommended. Works with any DNS provider. |
+| **Apex (root)** | `yourdomain.com` | `@` or root | Requires CNAME at root (or ALIAS/ANAME if your provider supports it). Many providers do not allow CNAME at apex. |
+
+We recommend using a subdomain (e.g. `track.yourdomain.com`) for the simplest setup.
+
+---
+
+## When is the domain validated?
+
+1. You add the domain in SenderLab → Cloudflare creates the custom hostname and returns the TXT (and CNAME target).
+2. You add the TXT and CNAME records at your DNS provider.
+3. Cloudflare checks DNS and verifies ownership; it then issues SSL for the hostname.
+4. SenderLab periodically checks Cloudflare’s status. When the hostname and SSL are both **active**, the domain is marked **Verified** and you can use it for tracking.
+
+Status is checked automatically in the background. Propagation can take a few minutes; if it stays pending, double-check the record **names** and that Cloudflare DNS records are **DNS only** (not Proxied).
+
+---
+
+## Summary
+
+<CardGroup cols={2}>
+  <Card title="TXT record" icon="key">
+    Cloudflare ownership verification. Use the exact name and value shown in the app.
+  </Card>
+  <Card title="CNAME record" icon="link">
+    Subdomain label (e.g. `track`) or `@` for apex → platform domain (e.g. tracksenderlab.io).
+  </Card>
+  <Card title="Cloudflare DNS" icon="cloud">
+    Use **DNS only** (gray cloud). Do not use Proxied (orange cloud) for these records.
+  </Card>
+  <Card title="Validation" icon="check-circle">
+    Handled by Cloudflare. When DNS is correct, verification and SSL usually complete in a few minutes.
+  </Card>
+</CardGroup>
+
+<Note>
+For more on how tracking links and domains are used in campaigns, see [Campaign & template tracking links](/guides/tracking-links).
+</Note>

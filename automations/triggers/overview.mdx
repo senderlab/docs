@@ -1,0 +1,35 @@
+---
+title: 'Triggers overview'
+description: 'What starts an automation: event-based, scheduled, or webhook triggers.'
+icon: 'bolt'
+---
+
+The **trigger** is the first step of every automation. It defines **when** the automation starts for a contact.
+
+## Types of triggers
+
+- **Event-based** — The automation starts when something happens in your account (e.g. a contact subscribes to a list, a tag is added, or a contact is updated). You can often narrow the trigger (e.g. “only when they subscribe to this list”).
+- **Scheduled** — **Segment Event** runs on a schedule you set (e.g. every day at 9:00). At those times, every contact who matches the segment enters the automation.
+- **Webhook** — The automation starts when you send an HTTP POST to a unique URL. You identify the contact by email or contact ID. Use this for integrations (checkout, signup, etc.). See [Webhook](/automations/triggers/webhook) for code examples.
+
+---
+
+## Triggers you can use
+
+| Trigger | When it runs |
+|--------|----------------|
+| [Contact Subscribed](/automations/triggers/contact-subscribed) | When a contact subscribes to a list (optionally a specific list). |
+| [Tag Added](/automations/triggers/tag-added) | When a tag is added to a contact (optionally a specific tag). |
+| [Tag Removed](/automations/triggers/tag-removed) | When a tag is removed from a contact (optionally a specific tag). |
+| [Contact Updated](/automations/triggers/contact-updated) | When a contact’s fields are updated (optionally when specific fields change). |
+| [Segment Match](/automations/triggers/segment-match) | When a contact matches segment conditions (event-based). |
+| [Segment Event](/automations/triggers/segment-event) | On a schedule; every contact in the segment enters at the scheduled times. |
+| [Custom Field Added](/automations/triggers/custom-field-added) | When a custom field is added or changed on a contact. |
+| [Email Sent](/automations/triggers/email-sent) | When an email is sent to a contact (optionally a specific campaign or template). |
+| [Webhook](/automations/triggers/webhook) | When you send a POST request to the automation’s webhook URL. |
+
+---
+
+## Choosing a trigger
+
+In the automation builder, the first node is the trigger. Click it to choose the trigger type. Depending on the trigger, you can then set options in the config panel (e.g. which list, which tag, or which segment and schedule). Only contacts that match those options will start the automation.

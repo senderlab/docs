@@ -1,0 +1,78 @@
+---
+title: 'Create List'
+description: 'Create a new email list'
+---
+
+Create a new email list. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField body="name" type="string" required>
+  List name
+</ParamField>
+
+<ParamField body="slug" type="string">
+  URL-friendly list identifier (auto-generated from name if not provided)
+</ParamField>
+
+<ParamField body="description" type="string">
+  List description
+</ParamField>
+
+<ParamField body="settings" type="object">
+  List settings object
+</ParamField>
+
+<ParamField body="settings.double_opt_in" type="boolean">
+  Require double opt-in for subscriptions (default: false)
+</ParamField>
+
+<ParamField body="settings.welcome_email" type="boolean">
+  Send welcome email to new subscribers (default: false)
+</ParamField>
+
+<ParamField body="sending_domain_id" type="integer">
+  ID of the sending domain to use for this list
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/lists
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/lists \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Product A Newsletter",
+    "slug": "product-a-newsletter",
+    "description": "Newsletter for Product A customers",
+    "settings": {
+      "double_opt_in": true,
+      "welcome_email": true
+    }
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "organization_id": 1,
+    "name": "Product A Newsletter",
+    "slug": "product-a-newsletter",
+    "description": "Newsletter for Product A customers",
+    "settings": {
+      "double_opt_in": true,
+      "welcome_email": true
+    },
+    "created_at": "2024-01-01T00:00:00Z"
+  }
+}
+```
+</ResponseExample>

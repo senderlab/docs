@@ -1,0 +1,70 @@
+---
+title: 'Sending Servers Overview'
+description: 'Overview of sending server management endpoints'
+---
+
+## Overview
+
+The Sending Servers API allows you to manage email sending servers and providers, including SMTP, AWS SES, SendGrid, and more.
+
+## Endpoints
+
+<CardGroup cols={2}>
+  <Card title="List Sending Servers" icon="list" href="/api-reference/endpoints/sending-servers-list">
+    Retrieve all sending servers in an organization
+  </Card>
+  <Card title="Get Server Details" icon="file-lines" href="/api-reference/endpoints/sending-servers-get">
+    Retrieve details about a specific sending server
+  </Card>
+  <Card title="Create Server" icon="plus" href="/api-reference/endpoints/sending-servers-create">
+    Create a new sending server
+  </Card>
+  <Card title="Update Server" icon="pencil" href="/api-reference/endpoints/sending-servers-update">
+    Update sending server details
+  </Card>
+  <Card title="Delete Server" icon="trash" href="/api-reference/endpoints/sending-servers-delete">
+    Delete a sending server
+  </Card>
+  <Card title="Test Connection" icon="plug" href="/api-reference/endpoints/sending-servers-test">
+    Test the connection to a sending server
+  </Card>
+  <Card title="Start Warmup" icon="play" href="/api-reference/endpoints/sending-servers-warmup-start">
+    Start the warmup process for a sending server
+  </Card>
+  <Card title="Stop Warmup" icon="stop" href="/api-reference/endpoints/sending-servers-warmup-stop">
+    Stop the warmup process
+  </Card>
+  <Card title="Get Warmup Status" icon="chart-line" href="/api-reference/endpoints/sending-servers-warmup-status">
+    Get the current warmup status and progress
+  </Card>
+</CardGroup>
+
+---
+
+## Supported Service Types
+
+SenderLab supports the following email service providers:
+
+<CardGroup cols={2}>
+  <Card title="SMTP" icon="server">
+    Generic SMTP server configuration
+  </Card>
+  <Card title="AWS SES" icon="cloud">
+    Amazon Simple Email Service
+  </Card>
+  <Card title="SendGrid" icon="envelope">
+    SendGrid API
+  </Card>
+  <Card title="Mailgun" icon="mail-bulk">
+    Mailgun API
+  </Card>
+  <Card title="Postmark" icon="paper-plane">
+    Postmark API
+  </Card>
+  <Card title="SparkPost" icon="bolt">
+    SparkPost API
+  </Card>
+  <Card title="Mandrill" icon="rocket">
+    Mandrill API
+  </Card>
+</CardGroup>

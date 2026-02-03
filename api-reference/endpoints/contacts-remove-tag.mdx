@@ -1,0 +1,37 @@
+---
+title: 'Remove Tag from Contact'
+description: 'Remove a tag from a contact'
+---
+
+Remove a tag from a contact. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="string" required>
+  The contact ID
+</ParamField>
+
+<ParamField path="tagId" type="integer" required>
+  The tag ID to remove
+</ParamField>
+
+<RequestExample>
+```bash Request
+DELETE /api/organizations/:orgId/contacts/:id/tags/:tagId
+```
+
+```bash cURL
+curl -X DELETE https://api.senderlab.io/api/organizations/1/contacts/1/tags/1 \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "message": "Tag removed from contact successfully"
+}
+```
+</ResponseExample>

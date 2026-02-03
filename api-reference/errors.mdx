@@ -1,0 +1,391 @@
+---
+title: 'Errors & Status Codes'
+description: 'Understanding API error responses'
+---
+
+## Error Response Format
+
+When an API request fails, SenderLab returns an error response with a standard format:
+
+```json
+{
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Human readable error message",
+    "details": {}
+  }
+}
+```
+
+## HTTP Status Codes
+
+SenderLab uses conventional HTTP response codes to indicate the success or failure of an API request.
+
+### Success Codes
+
+<ResponseField name="200" type="OK">
+  The request was successful.
+</ResponseField>
+
+<ResponseField name="201" type="Created">
+  The resource was successfully created.
+</ResponseField>
+
+<ResponseField name="204" type="No Content">
+  The request was successful but there's no content to return (typically for DELETE requests).
+</ResponseField>
+
+### Client Error Codes
+
+<ResponseField name="400" type="Bad Request">
+  The request was malformed or contains invalid parameters.
+</ResponseField>
+
+<ResponseField name="401" type="Unauthorized">
+  Authentication failed. Check your JWT token.
+</ResponseField>
+
+<ResponseField name="403" type="Forbidden">
+  You don't have permission to access this resource.
+</ResponseField>
+
+<ResponseField name="404" type="Not Found">
+  The requested resource doesn't exist.
+</ResponseField>
+
+<ResponseField name="422" type="Unprocessable Entity">
+  Validation failed. Check the error details in the response.
+</ResponseField>
+
+<ResponseField name="429" type="Too Many Requests">
+  Rate limit exceeded. Slow down your requests.
+</ResponseField>
+
+### Server Error Codes
+
+<ResponseField name="500" type="Internal Server Error">
+  Something went wrong on our end. Please contact support if this persists.
+</ResponseField>
+
+<ResponseField name="503" type="Service Unavailable">
+  The service is temporarily unavailable. Please try again later.
+</ResponseField>
+
+## Common Error Codes
+
+### UNAUTHORIZED
+
+Authentication required or invalid token.
+
+```json
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Authentication token required"
+  }
+}
+```
+
+**Status Code:** `401`
+
+**Solution:** Include a valid JWT token in the `Authorization` header.
+
+### FORBIDDEN
+
+Insufficient permissions to perform the action.
+
+```json
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "Insufficient permissions to perform this action"
+  }
+}
+```
+
+**Status Code:** `403`
+
+**Solution:** Ensure your user has the required role (owner, admin, member, or viewer) for the organization.
+
+### NOT_FOUND
+
+Resource not found.
+
+```json
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Resource not found"
+  }
+}
+```
+
+**Status Code:** `404`
+
+**Solution:** Check that the resource ID is correct and the resource exists.
+
+### VALIDATION_ERROR
+
+Request validation failed.
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Validation failed",
+    "details": {
+      "email": ["The email field is required."],
+      "password": ["The password must be at least 8 characters."]
+    }
+  }
+}
+```
+
+**Status Code:** `400` or `422`
+
+**Solution:** Review the validation errors and correct the request data.
+
+### DUPLICATE_ENTRY
+
+Resource already exists.
+
+```json
+{
+  "error": {
+    "code": "DUPLICATE_ENTRY",
+    "message": "A contact with this email already exists"
+  }
+}
+```
+
+**Status Code:** `409`
+
+**Solution:** Use a unique identifier or update the existing resource instead.
+
+### RATE_LIMIT_EXCEEDED
+
+Too many requests.
+
+```json
+{
+  "error": {
+    "code": "RATE_LIMIT_EXCEEDED",
+    "message": "Too many requests. Please slow down."
+  }
+}
+```
+
+**Status Code:** `429`
+
+**Solution:** Implement exponential backoff or reduce request frequency.
+
+## Common Error Scenarios
+
+### Authentication Errors
+
+#### Missing Token
+
+```json
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Authentication token required"
+  }
+}
+```
+
+**Status Code:** `401`
+
+**Solution:** Include the JWT token in the `Authorization` header: `Authorization: Bearer your_token_here`
+
+#### Invalid or Expired Token
+
+```json
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Invalid or expired token"
+  }
+}
+```
+
+**Status Code:** `401`
+
+**Solution:** Log in again to get a new JWT token.
+
+### Validation Errors
+
+#### Missing Required Fields
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Validation failed",
+    "details": {
+      "email": ["The email field is required."],
+      "name": ["The name field is required."]
+    }
+  }
+}
+```
+
+**Status Code:** `422`
+
+**Solution:** Include all required fields in your request.
+
+#### Invalid Field Values
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Validation failed",
+    "details": {
+      "email": ["The email must be a valid email address."],
+      "status": ["The selected status is invalid."]
+    }
+  }
+}
+```
+
+**Status Code:** `422`
+
+**Solution:** Ensure field values meet the requirements (correct type, valid options, etc.).
+
+### Permission Errors
+
+#### Insufficient Permissions
+
+```json
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "Insufficient permissions to perform this action"
+  }
+}
+```
+
+**Status Code:** `403`
+
+**Solution:** This action requires higher permissions (e.g., Admin or Owner role).
+
+### Resource Errors
+
+#### Resource Not Found
+
+```json
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Resource not found"
+  }
+}
+```
+
+**Status Code:** `404`
+
+**Solution:** Check that the resource ID is correct and the resource exists.
+
+## Best Practices for Error Handling
+
+<CardGroup cols={2}>
+  <Card title="Check Status Codes" icon="check">
+    Always check the HTTP status code before parsing the response
+  </Card>
+  <Card title="Handle Validation Errors" icon="triangle-exclamation">
+    Display validation errors to users in a friendly format
+  </Card>
+  <Card title="Implement Retry Logic" icon="rotate">
+    Retry failed requests with exponential backoff for 5xx errors
+  </Card>
+  <Card title="Log Errors" icon="file-lines">
+    Log error responses for debugging and monitoring
+  </Card>
+</CardGroup>
+
+## Example Error Handling
+
+### JavaScript
+
+```javascript
+try {
+  const response = await fetch(
+    'https://api.senderlab.io/api/organizations/1/contacts',
+    {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer your_jwt_token_here',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ email: 'new@example.com' })
+    }
+  );
+
+  if (!response.ok) {
+    const error = await response.json();
+    
+    if (response.status === 401) {
+      console.error('Authentication failed:', error.error.message);
+      // Redirect to login
+    } else if (response.status === 422) {
+      console.error('Validation errors:', error.error.details);
+      // Display validation errors to user
+    } else {
+      console.error('API error:', error.error.message);
+    }
+    
+    throw new Error(error.error.message);
+  }
+
+  const data = await response.json();
+  console.log('Success:', data);
+} catch (error) {
+  console.error('Request failed:', error);
+}
+```
+
+### Python
+
+```python
+import requests
+
+try:
+    response = requests.post(
+        'https://api.senderlab.io/api/organizations/1/contacts',
+        headers={
+            'Authorization': 'Bearer your_jwt_token_here',
+            'Content-Type': 'application/json'
+        },
+        json={'email': 'new@example.com'}
+    )
+    
+    response.raise_for_status()
+    data = response.json()
+    print('Success:', data)
+    
+except requests.exceptions.HTTPError as e:
+    error_data = e.response.json()
+    
+    if e.response.status_code == 401:
+        print('Authentication failed:', error_data['error']['message'])
+    elif e.response.status_code == 422:
+        print('Validation errors:', error_data['error']['details'])
+    else:
+        print('API error:', error_data['error']['message'])
+        
+except requests.exceptions.RequestException as e:
+    print('Request failed:', str(e))
+```
+
+## Need Help?
+
+If you encounter persistent errors or need assistance:
+
+<Card
+  title="Contact Support"
+  icon="life-ring"
+  href="mailto:support@senderlab.io"
+>
+  support@senderlab.io
+</Card>

@@ -1,0 +1,39 @@
+---
+title: 'Delete Sending Domain'
+description: 'Delete a sending domain'
+---
+
+Delete a sending domain. Requires admin role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The sending domain ID
+</ParamField>
+
+<Warning>
+  This action cannot be undone. The sending domain and all associated data will be permanently deleted.
+</Warning>
+
+<RequestExample>
+```bash Request
+DELETE /api/organizations/:orgId/sending-domains/:id
+```
+
+```bash cURL
+curl -X DELETE https://api.senderlab.io/api/organizations/1/sending-domains/1 \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "message": "Sending domain deleted successfully"
+  }
+}
+```
+</ResponseExample>

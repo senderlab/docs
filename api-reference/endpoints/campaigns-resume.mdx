@@ -1,0 +1,38 @@
+---
+title: 'Resume Campaign'
+description: 'Resume a paused campaign'
+---
+
+Resume a paused campaign. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The campaign ID
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/campaigns/:id/resume
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/campaigns/1/resume \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "status": "sending",
+    "resumed_at": "2024-01-15T11:00:00Z"
+  },
+  "message": "Campaign resumed successfully"
+}
+```
+</ResponseExample>

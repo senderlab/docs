@@ -1,0 +1,88 @@
+---
+title: 'Cloudflare API token for SenderLab'
+description: 'Create a Cloudflare API token so SenderLab can add DNS records for tracking domains and SPF automatically'
+icon: 'cloud'
+---
+
+The **Cloudflare integration** in SenderLab lets you store a Cloudflare API token. When configured, SenderLab can:
+
+- **Automatically add verification records** when you add a tracking domain (TXT and CNAME in your Cloudflare zone)
+- **Update Cloudflare records** from the app (e.g. push the recommended SPF TXT record for a sending domain)
+
+To use this, you need a Cloudflare API token with permission to **list zones** and **edit DNS** in the zones you use. Below is how to create that token in the Cloudflare dashboard.
+
+---
+
+## Create a Cloudflare API token
+
+<Steps>
+  <Step title="Open Cloudflare API Tokens">
+    Go to [https://dash.cloudflare.com/profile/api-tokens](https://dash.cloudflare.com/profile/api-tokens).
+  </Step>
+  <Step title="Create a new token">
+    Click **Create Token**.
+  </Step>
+  <Step title="Create a custom token">
+    On the next page you’ll see **Custom token** and **API token templates**. Click **Get started** next to **Custom token** (under “Create a custom API token by configuring your permissions and token settings by hand”).
+  </Step>
+  <Step title="Configure the token">
+    On the **Create Custom Token** form, set the following:
+  </Step>
+</Steps>
+
+### Token name
+
+- **Token name:** Give the token a descriptive name, e.g. **SenderLab**.
+
+### Permissions
+
+- **Permissions:** Add one permission rule:
+  - **Component:** **Zone**
+  - **Interface/Resource:** **DNS**
+  - **Access level:** **Edit**
+
+This allows the token to create, update, and delete DNS records in your zones.
+
+### Zone resources
+
+- **Zone Resources:** Add one rule:
+  - **Action:** **Include**
+  - **Selection:** **All zones** (or choose “Specific zone” and pick the zones where you use tracking/sending domains)
+
+<Warning>
+The token must have access to the zones where your tracking and sending domains live. If you use **All zones**, the token will work for any domain in your Cloudflare account. If you restrict to specific zones, ensure those zones include every domain you’ll use with SenderLab.
+</Warning>
+
+### Optional settings
+
+- **Client IP Address Filtering:** Leave default (all addresses) unless you want to restrict which IPs can use the token.
+- **TTL (Time To Live):** Optional. You can leave Start/End date empty for a token that doesn’t expire, or set dates to limit its validity.
+
+### Create and copy the token
+
+1. Click **Continue to summary**.
+2. Review the permissions, then click **Create Token**.
+3. **Copy the token** and store it somewhere safe. Cloudflare shows it only once; you’ll paste it into SenderLab in the next step.
+
+---
+
+## Add the token in SenderLab
+
+1. In SenderLab, go to **Settings** → **Integrations** → **Cloudflare** (or your organization’s Cloudflare integration page).
+2. Paste the API token into the **API token** field.
+3. Click **Save** (or **Test connection** first if available). SenderLab will validate the token by listing your zones and performing a short test (add then remove a temporary TXT record) to ensure the token can edit DNS. If validation fails, check that the token has **Zone** → **DNS** → **Edit** and access to at least one zone.
+4. Once saved, you can use **Automatically add verification records** when adding a tracking domain, and **Update Cloudflare Records** for SPF on sender identities.
+
+---
+
+## Summary of required settings
+
+| Setting            | Value                    |
+| ------------------ | ------------------------ |
+| **Token name**     | e.g. SenderLab           |
+| **Permissions**    | Zone → DNS → **Edit**    |
+| **Zone resources** | Include → **All zones** (or your specific zones) |
+
+<Note>
+For more on tracking domains and DNS, see [Tracking domain setup](/guides/tracking-domains).
+</Note>

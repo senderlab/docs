@@ -1,0 +1,92 @@
+---
+title: "Sending Rules (Routing & Limits)"
+description: "Configure which server sends your email and how much you send to each provider"
+icon: "sliders"
+---
+
+When you create or edit a sending rule, you choose what it does: **routing only**, **sending limits only**, or **both**. This page explains each option in the rule form and what it’s used for.
+
+---
+
+## Rule Type
+
+- **Sending limits only** – You only define how many emails per minute/hour/day can go to a receiving domain or mailbox provider group. No routing.
+- **Routing only** – You only define when a given sending server is used (scope, filters, distribution). No per-domain limits.
+- **Both** – The same rule defines both routing and limits (e.g. “Use server A for 60% of traffic and cap Gmail at 5/min”).
+
+---
+
+## Sending Source
+
+Every rule is tied to one **sending server** or one **sending domain**. That’s the server or domain this rule applies to. You pick the source in the **Sending source** step.
+
+---
+
+## Routing Options
+
+Routing controls **when** a sending server is used.
+
+### Scope
+
+- **Account** – The rule applies to all sends in your organization.
+- **List** – The rule applies only when the recipient is on the selected list (e.g. “Newsletter”). Use this when different lists should use different servers.
+
+### Match vs Restriction
+
+- **Match** – “Use this server **when** the recipient’s email domain matches (e.g. gmail.com).” You can add optional filters (e.g. sending domain) and distribution (percentage or fixed count).
+- **Restriction** – “This server may **only** send to these recipient domains.” You add one allowed domain per rule (e.g. gmail.com). To allow several domains, create one rule per domain. If a server has any restriction rules, it is not used for recipients whose domain isn’t in that list.
+
+### Recipient Domain (Domain Pattern)
+
+For **match** rules, the **receiving domain** (or “domain pattern”) is optional: when set (e.g. gmail.com), the rule applies only when the recipient’s email is at that domain (the part after **@**). Use it to route “Gmail traffic” or “Outlook traffic” to a dedicated server.
+
+For **restriction** rules, the recipient domain is required: it’s the single domain that this server is allowed to send to.
+
+### Distribution (Match Only)
+
+When more than one **match** rule could apply, you can split traffic:
+
+- **Percentage** – e.g. 60% to server A, 40% to server B. The same recipient will consistently get the same server.
+- **Numbers** – e.g. first 100 emails to server A, rest to server B.
+
+### Priority
+
+Rules are evaluated in **priority** order (lower number = higher priority). Use priority when you have overlapping rules and want a specific order (e.g. list-specific rule before account-wide rule).
+
+---
+
+## Sending Limits Options
+
+These apply when the rule type is **Sending limits only** or **Both**.
+
+### Receiving Domain
+
+The **destination** mailbox domain (e.g. gmail.com, outlook.com). The limits you set apply to emails sent to that domain (or to all domains in the group if you use a mailbox provider group).
+
+### Single Domain vs Mailbox Provider Group
+
+- **Single domain** – You enter one domain (e.g. gmail.com). One rule = one domain.
+- **Mailbox provider group** – You pick a predefined group (e.g. Google, Microsoft, Yahoo). SenderLab creates limits for all domains in that group with the same per-minute, per-hour, and per-day values. Useful to set similar limits for all Gmail/Google domains at once.
+
+### Per Minute / Per Hour / Per Day
+
+Maximum number of emails in each time window. At least one is required. The **most restrictive** limit that applies to a given send is used (e.g. if you have a rule for “5/min” and another for “100/hour” for the same scope, both are enforced).
+
+### Spread Evenly
+
+When **Spread evenly** is on, SenderLab spreads sends over the time window instead of sending in bursts. For example, with a limit of 5 per minute, it will aim for roughly one email every 12 seconds rather than 5 at once. Many mailbox providers prefer this and it can help reputation.
+
+### Notes
+
+Optional **notes** for your own reference (e.g. “Gmail dedicated server”).
+
+---
+
+## Where to Manage Rules
+
+- **Settings → Sending Rules** – List, add, and edit all rules.
+- **Sending server → Sending Rules tab** – See and manage rules that use that server.
+
+<Tip>
+Use **Previous** in the rule form to go back a step without validating. You must fix any errors before moving **Next** or submitting.
+</Tip>

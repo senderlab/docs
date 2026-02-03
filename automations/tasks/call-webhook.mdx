@@ -1,0 +1,73 @@
+---
+title: 'Call Webhook'
+description: 'Send an HTTP request to an external URL from inside the automation.'
+icon: 'webhook'
+---
+
+**Call Webhook** sends an HTTP request to a URL you provide. Use it to notify an external system (e.g. your app, CRM, or analytics) when a contact reaches this step. You can send contact data in the request body or headers.
+
+## What it does
+
+- Sends an HTTP request (GET, POST, PUT, PATCH, or DELETE) to the URL you set.
+- You can add custom headers and a request body (e.g. JSON). Contact data (email, name, custom fields) can be included in the body so your external system can process it.
+
+## What you set in the builder
+
+- **URL** — The full URL to call (e.g. `https://api.example.com/events`). Required.
+- **Method** — HTTP method: GET, POST, PUT, PATCH, or DELETE. Default is usually POST.
+- **Headers** — Optional custom headers (e.g. `Authorization`, `Content-Type`). In the builder this is often a key/value list or JSON object.
+- **Body** — Optional request body (e.g. JSON). You can include merge fields or placeholders for contact data so the automation fills in email, first name, etc.
+- **Timeout** — How long to wait for a response (e.g. 10 seconds). Optional; there is usually a maximum (e.g. 60 seconds).
+
+## Example: notifying an external API
+
+When a contact reaches this step, you might send a POST to your app with their email and some custom fields:
+
+**URL:** `https://api.your-app.com/automation/step`
+
+**Method:** POST
+
+**Headers:**
+- `Content-Type: application/json`
+- `Authorization: Bearer YOUR_API_KEY`
+
+**Body (JSON):** You can use placeholders for contact data (syntax depends on your builder), for example:
+
+```json
+{
+  "event": "welcome_completed",
+  "email": "{{contact.email}}",
+  "first_name": "{{contact.first_name}}",
+  "custom_fields": "{{contact.custom_fields}}"
+}
+```
+
+### cURL equivalent
+
+```bash
+curl -X POST https://api.your-app.com/automation/step \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{"event":"welcome_completed","email":"contact@example.com","first_name":"Jane"}'
+```
+
+### JavaScript (fetch)
+
+```javascript
+await fetch('https://api.your-app.com/automation/step', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer YOUR_API_KEY'
+  },
+  body: JSON.stringify({
+    event: 'welcome_completed',
+    email: contact.email,
+    first_name: contact.first_name
+  })
+});
+```
+
+<Tip>
+Use **Call Webhook** to sync contacts to a CRM, log events in your app, or trigger actions in another system when a contact reaches a step. Check your builder for the exact placeholder syntax (e.g. `{{contact.email}}`) for contact data in the body.
+</Tip>

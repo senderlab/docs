@@ -1,0 +1,76 @@
+---
+title: 'Create Automation'
+description: 'Create a new automation workflow'
+---
+
+Create a new automation workflow. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField body="name" type="string" required>
+  Automation name
+</ParamField>
+
+<ParamField body="description" type="string">
+  Automation description
+</ParamField>
+
+<ParamField body="trigger_type" type="string" required>
+  Trigger type: `event` or `manual`
+</ParamField>
+
+<ParamField body="trigger_config" type="object" required>
+  Trigger configuration object
+</ParamField>
+
+<ParamField body="steps" type="array" required>
+  Array of automation steps
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/automations
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/automations \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Welcome Series",
+    "description": "3-email welcome series for new subscribers",
+    "trigger_type": "event",
+    "trigger_config": {
+      "event": "contact.subscribed",
+      "list_id": 1
+    },
+    "steps": [
+      {
+        "step_order": 1,
+        "step_type": "email",
+        "step_config": {
+          "subject": "Welcome!",
+          "template_id": 1,
+          "delay": 0
+        }
+      }
+    ]
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "name": "Welcome Series",
+    "status": "draft",
+    "steps": [...],
+    "created_at": "2024-01-01T00:00:00Z"
+  }
+}
+```
+</ResponseExample>

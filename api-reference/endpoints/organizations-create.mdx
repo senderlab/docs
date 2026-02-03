@@ -1,0 +1,42 @@
+---
+title: 'Create Organization'
+description: 'Create a new organization'
+---
+
+Create a new organization. The authenticated user will automatically become the owner.
+
+<ParamField body="name" type="string" required>
+  Organization name
+</ParamField>
+
+<ParamField body="slug" type="string">
+  URL-friendly organization identifier (auto-generated from name if not provided)
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "New Business"
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 2,
+    "name": "New Business",
+    "slug": "new-business",
+    "created_at": "2024-01-01T00:00:00Z"
+  }
+}
+```
+</ResponseExample>

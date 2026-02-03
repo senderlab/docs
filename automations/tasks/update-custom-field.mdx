@@ -1,0 +1,24 @@
+---
+title: 'Update Custom Field'
+description: 'Add, update, or remove a custom field on the contact.'
+icon: 'input-text'
+---
+
+**Update Custom Field** sets, updates, or removes a custom field on the contact. You can set a value, append, increment, decrement, multiply, or remove the field.
+
+## What it does
+
+- Writes to (or removes) a custom field on the contact. Custom fields are defined in your account (e.g. plan, score, notes).
+- You choose the field name, the action (set, append, increment, decrement, multiply, remove), and the value (except for remove).
+
+## What you set in the builder
+
+- **Field name** — The name of the custom field (e.g. plan, score, notes). Must match a custom field in your account.
+- **Action** — What to do: set, append, increment, decrement, multiply, or remove. “Set” replaces the value; “remove” deletes the field.
+- **Value** — The value to use (for set, append, etc.). Not needed for “remove.”
+
+## Typical use cases
+
+- Set a custom field when the contact completes a step (e.g. set “purchase_date” or “plan” after purchase).
+- Increment a counter (e.g. “emails_opened”) or update a score in the flow.
+- Remove a field when they no longer qualify (e.g. remove “trial_ends_at” when they convert).

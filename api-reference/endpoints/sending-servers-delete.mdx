@@ -1,0 +1,37 @@
+---
+title: 'Delete Sending Server'
+description: 'Delete a sending server'
+---
+
+Delete a sending server. Requires admin role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The sending server ID
+</ParamField>
+
+<Warning>
+  This action cannot be undone. The sending server and all associated data will be permanently deleted.
+</Warning>
+
+<RequestExample>
+```bash Request
+DELETE /api/organizations/:orgId/sending-servers/:id
+```
+
+```bash cURL
+curl -X DELETE https://api.senderlab.io/api/organizations/1/sending-servers/1 \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "message": "Sending server deleted successfully"
+}
+```
+</ResponseExample>

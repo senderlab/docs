@@ -1,0 +1,48 @@
+---
+title: "Cursor"
+description: "Connect Cursor to SenderLab via MCP (remote / online)"
+icon: "arrow-pointer"
+---
+
+Use Cursor with SenderLab by adding the SenderLab MCP server as a **remote** server. Cursor connects over the network; you do not need the SenderLab codebase or Bun on your machine.
+
+## Quick setup
+
+1. **Get a JWT token** from the SenderLab API (login endpoint).
+2. **Edit mcp.json** (project: `.cursor/mcp.json` or global: `~/.cursor/mcp.json`).
+3. **Add the SenderLab server with a URL and headers** (no local command):
+
+```json
+{
+  "mcpServers": {
+    "senderlab": {
+      "url": "https://api.senderlab.io/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN",
+        "X-Organization-Id": "1"
+      }
+    }
+  }
+}
+```
+
+4. **Restart Cursor** (or reload the window).
+
+Replace `https://api.senderlab.io/mcp` with your SenderLab API base URL + `/mcp` if you use a different host. Set `X-Organization-Id` to your default organization ID.
+
+<Info>
+Cursor configures MCP via **mcp.json**, not Settings. See [Cursor's MCP docs](https://cursor.com/docs/context/mcp) for details.
+</Info>
+
+## Full guide
+
+For step-by-step instructions, JWT login, and troubleshooting, see [MCP Server Setup](/ai-tools/mcp-setup).
+
+<CardGroup cols={2}>
+  <Card title="MCP Setup" icon="gear" href="/ai-tools/mcp-setup">
+    Prerequisites, token, remote vs local config, env vars
+  </Card>
+  <Card title="MCP Tools" icon="wrench" href="/ai-tools/mcp-tools">
+    List of tools (contacts, lists, campaigns, docs, etc.)
+  </Card>
+</CardGroup>

@@ -1,0 +1,121 @@
+---
+title: 'Create Contact'
+description: 'Create a new contact'
+---
+
+Create a new contact. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField body="email" type="string" required>
+  Contact email address
+</ParamField>
+
+<ParamField body="first_name" type="string">
+  Contact first name
+</ParamField>
+
+<ParamField body="last_name" type="string">
+  Contact last name
+</ParamField>
+
+<ParamField body="phone" type="string">
+  Contact phone number
+</ParamField>
+
+<ParamField body="list_ids" type="array">
+  Array of list IDs to add the contact to
+</ParamField>
+
+<ParamField body="tag_ids" type="array">
+  Array of tag IDs to assign to the contact
+</ParamField>
+
+<ParamField body="custom_fields" type="object">
+  Object containing custom field values
+</ParamField>
+
+<ParamField body="status" type="string">
+  Contact status: `subscribed` (default), `unsubscribed`, `bounced`, `complained`, or `pending`
+</ParamField>
+
+<ParamField body="tag_names" type="array">
+  Array of tag names to assign to the contact (tags will be created if they don't exist)
+</ParamField>
+
+<ParamField body="skip_double_opt_in" type="boolean">
+  Skip double opt-in confirmation even if lists require it (default: false)
+</ParamField>
+
+<ParamField body="sending_server_id" type="integer">
+  Sending server ID to use for confirmation emails
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/contacts
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/contacts \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "newcontact@example.com",
+    "first_name": "John",
+    "last_name": "Doe",
+    "phone": "+1234567890",
+    "list_ids": [1, 2],
+    "tag_ids": [1],
+    "custom_fields": {
+      "company": "Acme Corp",
+      "position": "Manager"
+    }
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 2,
+    "email": "newcontact@example.com",
+    "first_name": "John",
+    "last_name": "Doe",
+    "status": "subscribed",
+    "list_ids": [1, 2],
+    "tag_ids": [1],
+    "custom_fields": {
+      "company": "Acme Corp",
+      "position": "Manager"
+    },
+    "created_at": "2024-01-01T00:00:00Z"
+  }
+}
+```
+
+If double opt-in is enabled for any lists, the response may include additional fields:
+
+```json Response
+{
+  "data": {
+    "id": 2,
+    "email": "newcontact@example.com",
+    "first_name": "John",
+    "last_name": "Doe",
+    "status": "pending",
+    "list_ids": [],
+    "tag_ids": [1],
+    "created_at": "2024-01-01T00:00:00Z"
+  },
+  "message": "Contact created. Confirmation email sent for 2 list(s).",
+  "pending_confirmations": [
+    {"list_id": 1, "list_name": "Product A Newsletter"},
+    {"list_id": 2, "list_name": "Product B Newsletter"}
+  ]
+}
+```
+</ResponseExample>

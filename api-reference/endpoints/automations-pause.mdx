@@ -1,0 +1,37 @@
+---
+title: 'Pause Automation'
+description: 'Pause an active automation'
+---
+
+Pause an active automation. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The automation ID
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/automations/:id/pause
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/automations/1/pause \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "status": "paused",
+    "paused_at": "2024-01-02T00:00:00Z"
+  }
+}
+```
+</ResponseExample>

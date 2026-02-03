@@ -1,0 +1,43 @@
+---
+title: 'Export Contacts'
+description: 'Export contacts to CSV format'
+---
+
+Export contacts to CSV format. Supports filtering and custom field selection.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField query="list_id" type="integer">
+  Filter contacts by list ID
+</ParamField>
+
+<ParamField query="tag_id" type="integer">
+  Filter contacts by tag ID
+</ParamField>
+
+<ParamField query="status" type="string">
+  Filter by status: `subscribed`, `unsubscribed`, or `bounced`
+</ParamField>
+
+<RequestExample>
+
+```bash cURL
+curl "https://api.senderlab.io/api/organizations/1/contacts/export?list_id=1&status=subscribed" \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -o contacts.csv
+```
+</RequestExample>
+
+<ResponseExample>
+```csv Response
+email,first_name,last_name,phone,status,company,position,subscribed_at,created_at
+contact@example.com,Jane,Smith,+1234567890,subscribed,Acme Corp,Manager,2024-01-01T00:00:00Z,2024-01-01T00:00:00Z
+newcontact@example.com,John,Doe,+1234567891,subscribed,Acme Corp,Manager,2024-01-01T00:00:00Z,2024-01-01T00:00:00Z
+```
+</ResponseExample>
+
+<Note>
+  The response is a CSV file with appropriate headers. All standard contact fields and custom fields are included in the export. The file can be downloaded directly or saved to a file using the `-o` flag in cURL.
+</Note>

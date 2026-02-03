@@ -1,0 +1,190 @@
+---
+title: "Top Tracking IDs Report"
+description: "Advanced performance tracking with custom subids for affiliate and partner attribution."
+icon: "tag"
+---
+
+The Top Tracking IDs report helps you measure campaign performance by custom identifiers, such as affiliate IDs, partner codes, or traffic sources. This is essential for multi-channel attribution and partner tracking.
+
+## What are Tracking IDs?
+
+A tracking ID (also called a "subid" or "partner ID") is a custom parameter you add to your email links to identify the source or context of a click:
+
+```text Example URLs
+https://yoursite.com/product?subid=partner-123
+https://yoursite.com/product?tracking_id=facebook-retargeting
+https://yoursite.com/product?ref=affiliate-jane
+```
+
+When a recipient clicks these links, SenderLab captures and aggregates the tracking parameter value.
+
+## Supported Parameters
+
+SenderLab automatically recognizes these tracking parameter names:
+
+<CardGroup cols={3}>
+  <Card title="subid" icon="tag" />
+  <Card title="tracking_id" icon="tag" />
+  <Card title="partner_id" icon="tag" />
+  <Card title="ref" icon="tag" />
+  <Card title="affiliate_id" icon="tag" />
+  <Card title="source" icon="tag" />
+</CardGroup>
+
+Any of these will be extracted and displayed in the Top Tracking IDs report.
+
+## How to Use Tracking IDs
+
+<Steps>
+  <Step title="Add to Your Links">
+    When creating your email content, append the tracking parameter to each link:
+
+    ```html
+    <a href="https://shop.example.com/sale?subid=partner-acme">Shop Now</a>
+    ```
+  </Step>
+
+  <Step title="Personalize with Variables">
+    Use contact custom fields or campaign variables to dynamically insert tracking IDs:
+
+    ```html
+    <a href="https://shop.example.com/sale?subid={{contact.affiliate_code}}">Shop Now</a>
+    ```
+
+    This automatically personalizes the subid for each recipient.
+  </Step>
+
+  <Step title="View Performance">
+    Navigate to **Reports → Top tracking IDs** to see:
+    - Which subids generated the most opens
+    - Which subids generated the most clicks
+    - Engagement rates by tracking ID
+  </Step>
+</Steps>
+
+## Use Cases
+
+<AccordionGroup>
+  <Accordion icon="handshake" title="Affiliate Marketing">
+    Track which affiliates or influencers are sending you the most engaged traffic:
+
+    | Tracking ID | Opens | Clicks |
+    |-------------|-------|--------|
+    | affiliate-jane | 1,240 | 320 |
+    | affiliate-bob | 890 | 180 |
+    | partner-acme-corp | 650 | 140 |
+
+    Pay commissions or bonuses based on verifiable engagement data.
+  </Accordion>
+
+  <Accordion icon="share-nodes" title="Multi-Channel Campaigns">
+    If you're running coordinated campaigns across email, social, and paid ads, use tracking IDs to identify which channel drives the most valuable traffic:
+
+    ```text Channel Tracking
+    ?tracking_id=email-newsletter
+    ?tracking_id=facebook-retargeting
+    ?tracking_id=google-ads-brand
+    ```
+
+    Even though these are different platforms, you can aggregate them in SenderLab to see email's contribution to your overall funnel.
+  </Accordion>
+
+  <Accordion icon="flask" title="A/B Testing Offers">
+    Test different promotions by using unique tracking IDs:
+
+    ```text Offer Testing
+    Version A: ?subid=offer-20pct-off
+    Version B: ?subid=offer-free-shipping
+    ```
+
+    The report shows which version drove more engagement, even within the same campaign.
+  </Accordion>
+
+  <Accordion icon="building" title="Internal Team Attribution">
+    For larger organizations, assign subids to different teams or campaigns to track which initiatives generate the most pipeline:
+
+    ```text Team Tracking
+    ?tracking_id=team-sales-east
+    ?tracking_id=team-marketing-webinar
+    ?tracking_id=team-partnerships
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Combining with Conversion Tracking
+
+When a recipient clicks a tracked link and later converts, the tracking ID is passed through to the conversion event. This allows you to calculate ROI per tracking ID:
+
+<CodeGroup>
+```text Performance Example
+Tracking ID: partner-acme
+- Clicks: 500
+- Conversions: 25
+- Revenue: $1,250
+- ROI: 2.5x
+```
+</CodeGroup>
+
+<Tip>
+  For e-commerce integrations, ensure your checkout or confirmation page preserves the tracking parameter through to the conversion pixel or API call.
+</Tip>
+
+## Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Keep IDs Consistent" icon="arrows-repeat">
+    Use a naming convention:
+    - `partner-{name}` for affiliates
+    - `campaign-{name}` for internal initiatives
+    - `source-{platform}` for multi-channel tracking
+  </Card>
+  
+  <Card title="Avoid Personal Data" icon="shield-check">
+    Don't use email addresses or PII:
+    
+    ❌ Bad: `?subid=john.doe@example.com`
+    
+    ✅ Good: `?subid=partner-123`
+  </Card>
+  
+  <Card title="Document Your IDs" icon="book">
+    Maintain a reference that maps tracking IDs to partners or campaigns to prevent confusion later
+  </Card>
+  
+  <Card title="Case Sensitivity" icon="text">
+    Remember: `partner-123` ≠ `Partner-123`
+  </Card>
+</CardGroup>
+
+## Date Range Filtering
+
+Use the date range selector to compare tracking ID performance across time periods:
+
+| Period | Use Case |
+|--------|----------|
+| **Weekly** | Spot which partners had a strong or weak week |
+| **Monthly** | Identify top-performing affiliates for bonuses |
+| **Quarterly** | Track long-term partner value |
+
+## Limitations
+
+<Warning>
+  - Tracking IDs are only captured when a link is clicked (not on email open)
+  - If a recipient clicks multiple links with different tracking IDs in the same email, the last clicked ID is recorded
+  - Tracking IDs are case-sensitive
+</Warning>
+
+<Note>
+  For advanced attribution (beyond opens and clicks), integrate your conversion events with the tracking ID parameter to measure downstream revenue by subid.
+</Note>
+
+## Learn More
+
+<CardGroup cols={2}>
+  <Card title="Conversion Tracking" icon="sparkles" href="/analytics/conversions">
+    Measure revenue by tracking ID
+  </Card>
+  <Card title="Tracking Links Guide" icon="link" href="/guides/tracking-links">
+    How to add tracking parameters to your campaigns
+  </Card>
+</CardGroup>

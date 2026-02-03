@@ -1,0 +1,29 @@
+---
+title: 'Wait For'
+description: 'Pause the automation for a duration or until a specific date or time.'
+icon: 'clock'
+---
+
+**Wait For** pauses the automation for this contact. After the wait, the contact continues to the next step. You can wait for a fixed duration (e.g. 2 days) or until a specific date/time (e.g. next Monday at 9:00).
+
+## What it does
+
+- Pauses the automation until the wait condition is met.
+- The contact stays in “waiting” until then; after that, they move to the next connected step.
+
+## What you set in the builder
+
+- **Mode** — How to wait:
+  - **Duration** — Wait for a number of minutes, hours, or days (e.g. 2 days).
+  - **Date/time** — Wait until a specific date and time (e.g. 2025-02-01 at 09:00).
+  - **Rolling** — Wait until the next occurrence of a day and time (e.g. every day at 7:00, or every Monday at 9:00).
+- **Duration** (for Duration mode) — The number to wait (e.g. 2).
+- **Unit** (for Duration mode) — Minutes, hours, or days.
+- **Target date** and **Target time** (for Date/time mode) — When to resume.
+- **Day of week**, **Hour**, **Minute** (for Rolling mode) — Next occurrence of this day and time.
+
+## Typical use cases
+
+- Wait 2 days after signup before sending a follow-up email.
+- Wait until 9:00 next Monday to send a weekly digest.
+- Space out steps in a nurture sequence (e.g. wait 1 day, then send; wait 3 days, then send again).

@@ -1,0 +1,43 @@
+---
+title: 'Update Sending Server'
+description: 'Update sending server details'
+---
+
+Update sending server details. Requires admin role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The sending server ID
+</ParamField>
+
+<RequestExample>
+```bash Request
+PUT /api/organizations/:orgId/sending-servers/:id
+```
+
+```bash cURL
+curl -X PUT https://api.senderlab.io/api/organizations/1/sending-servers/1 \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Updated Server Name",
+    "daily_limit": 20000
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "name": "Updated Server Name",
+    "daily_limit": 20000,
+    "updated_at": "2024-01-02T00:00:00Z"
+  }
+}
+```
+</ResponseExample>

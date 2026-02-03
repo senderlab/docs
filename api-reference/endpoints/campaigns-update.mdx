@@ -1,0 +1,46 @@
+---
+title: 'Update Campaign'
+description: 'Update campaign details'
+---
+
+Update campaign details. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The campaign ID
+</ParamField>
+
+<Note>
+  Only campaigns with status `draft` or `scheduled` can be updated.
+</Note>
+
+<RequestExample>
+```bash Request
+PUT /api/organizations/:orgId/campaigns/:id
+```
+
+```bash cURL
+curl -X PUT https://api.senderlab.io/api/organizations/1/campaigns/1 \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "subject": "Updated Subject Line",
+    "content_html": "<html><body><h1>Updated Content</h1></body></html>"
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "subject": "Updated Subject Line",
+    "updated_at": "2024-01-02T00:00:00Z"
+  }
+}
+```
+</ResponseExample>

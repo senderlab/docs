@@ -1,0 +1,33 @@
+---
+title: 'Delete Organization'
+description: 'Delete an organization'
+---
+
+Delete an organization. Requires owner role only.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<Warning>
+  This action cannot be undone. All data associated with the organization will be permanently deleted.
+</Warning>
+
+<RequestExample>
+```bash Request
+DELETE /api/organizations/:orgId
+```
+
+```bash cURL
+curl -X DELETE https://api.senderlab.io/api/organizations/1 \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "message": "Organization deleted successfully"
+}
+```
+</ResponseExample>

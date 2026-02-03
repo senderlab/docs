@@ -1,0 +1,68 @@
+---
+title: 'Verify DNS Records'
+description: 'Verify that DNS records have been correctly configured'
+---
+
+Verify that DNS records have been correctly configured. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The sending domain ID
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/sending-domains/:id/verify
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/sending-domains/1/verify \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "verification_status": "verified",
+    "dkim_status": "verified",
+    "spf_status": "verified",
+    "dmarc_status": "verified",
+    "last_verified_at": "2024-01-01T00:00:00Z",
+    "verification_results": {
+      "verification": {
+        "status": "verified",
+        "record_found": true,
+        "record_value": "abc123..."
+      },
+      "dkim": {
+        "status": "verified",
+        "record_found": true,
+        "record_value": "v=DKIM1; k=rsa; p=..."
+      },
+      "spf": {
+        "status": "verified",
+        "record_found": true,
+        "record_value": "v=spf1 include:_spfsenderlab.io ~all"
+      },
+      "dmarc": {
+        "status": "verified",
+        "record_found": true,
+        "record_value": "v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com"
+      }
+    },
+    "dns_records": {
+      "verification": {...},
+      "dkim": {...},
+      "spf": {...},
+      "dmarc": {...}
+    }
+  }
+}
+```
+</ResponseExample>

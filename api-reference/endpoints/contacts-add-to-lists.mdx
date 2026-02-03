@@ -1,0 +1,78 @@
+---
+title: 'Add Contact to Lists'
+description: 'Add a contact to one or more lists'
+---
+
+Add a contact to one or more lists. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="string" required>
+  The contact ID
+</ParamField>
+
+<ParamField body="list_ids" type="array">
+  Array of list IDs to add the contact to
+</ParamField>
+
+<ParamField body="list_id" type="integer">
+  Single list ID to add the contact to (alternative to list_ids)
+</ParamField>
+
+<ParamField body="list_names" type="array">
+  Array of list names to add the contact to (lists will be created if they don't exist)
+</ParamField>
+
+<ParamField body="skip_double_opt_in" type="boolean">
+  Skip double opt-in confirmation even if lists require it (default: false)
+</ParamField>
+
+<ParamField body="sending_server_id" type="integer">
+  Sending server ID to use for confirmation emails
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/contacts/:id/lists
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/contacts/1/lists \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "list_ids": [1, 2]
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "message": "Contact added to 2 list(s). Confirmation email sent for 1 list(s).",
+  "data": {
+    "added": 2,
+    "pending_confirmation": 1,
+    "already_subscribed": 0,
+    "results": [
+      {
+        "list_id": 1,
+        "list_name": "Product A Newsletter",
+        "added": true,
+        "pendingConfirmation": false,
+        "alreadySubscribed": false
+      },
+      {
+        "list_id": 2,
+        "list_name": "Product B Newsletter",
+        "added": true,
+        "pendingConfirmation": true,
+        "alreadySubscribed": false
+      }
+    ]
+  }
+}
+```
+</ResponseExample>

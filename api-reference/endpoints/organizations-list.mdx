@@ -1,0 +1,33 @@
+---
+title: 'List Organizations'
+description: 'Retrieve all organizations for the authenticated user'
+---
+
+Retrieve all organizations that the authenticated user belongs to.
+
+<RequestExample>
+```bash Request
+GET /api/organizations
+```
+
+```bash cURL
+curl https://api.senderlab.io/api/organizations \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "My Business",
+      "slug": "my-business",
+      "role": "owner",
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  ]
+}
+```
+</ResponseExample>

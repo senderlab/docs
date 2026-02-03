@@ -1,0 +1,55 @@
+---
+title: 'Tasks overview'
+description: 'Steps you can add to an automation: control flow, contact, email, and webhook.'
+icon: 'list-check'
+---
+
+**Tasks** are the steps that run after the trigger. You add them in the automation builder and connect them to define the flow. Each contact moves through the steps in order; some steps branch (e.g. “Yes” vs “No”) or delay (e.g. wait 2 days).
+
+## Control flow
+
+| Task | What it does |
+|------|----------------|
+| [Continue If](/automations/tasks/continue-if) | Evaluates a condition and sends the contact down the “Yes” or “No” path. |
+| [Wait For](/automations/tasks/wait-for) | Pauses the automation for a duration or until a specific date/time. |
+| [End](/automations/tasks/end) | Ends the automation for this contact. |
+| [Segment Check](/automations/tasks/segment-check) | Checks if the contact is in a segment; “Yes” or “No” branch. |
+| [List Check](/automations/tasks/list-check) | Checks if the contact is in a list; “Yes” or “No” branch. |
+| [Custom Field Check](/automations/tasks/custom-field-check) | Checks a custom field value; “Yes” or “No” branch. |
+| [Trigger Journey](/automations/tasks/trigger-journey) | Starts another automation (journey) for this contact. |
+| [End Journey](/automations/tasks/end-journey) | Stops this contact’s participation in another automation. |
+| [Split Test](/automations/tasks/split-test) | Splits contacts into paths by percentage (e.g. 50% / 50% for A/B tests). |
+
+## Contact
+
+| Task | What it does |
+|------|----------------|
+| [Add Tag](/automations/tasks/add-tag) | Adds one or more tags to the contact. |
+| [Remove Tag](/automations/tasks/remove-tag) | Removes one or more tags from the contact. |
+| [Add to List](/automations/tasks/add-to-list) | Subscribes the contact to one or more lists. |
+| [Remove From List](/automations/tasks/remove-from-list) | Unsubscribes the contact from one or more lists. |
+| [Update Contact](/automations/tasks/update-contact) | Updates a standard field on the contact (e.g. first name, status). |
+| [Update Custom Field](/automations/tasks/update-custom-field) | Sets, updates, or removes a custom field on the contact. |
+
+## Email
+
+| Task | What it does |
+|------|----------------|
+| [Send Email](/automations/tasks/send-email) | Sends an email to the contact (template, subject, sender, etc.). |
+
+## Webhook
+
+| Task | What it does |
+|------|----------------|
+| [Call Webhook](/automations/tasks/call-webhook) | Sends an HTTP request to an external URL (with optional body and headers). |
+
+---
+
+## How branching works
+
+Some tasks create **two (or more) paths**:
+
+- **Continue If**, **Segment Check**, **List Check**, **Custom Field Check** — The contact goes down the “Yes” path if the condition is true, or the “No” path if false. You connect the next steps to each path.
+- **Split Test** — The contact is assigned to one of several paths by percentage (e.g. 50% path A, 50% path B). You connect the next steps to each variant.
+
+Other tasks have a single output: the contact continues to the next connected step (e.g. Add Tag → Wait For → Send Email).

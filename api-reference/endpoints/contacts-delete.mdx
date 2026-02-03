@@ -1,0 +1,37 @@
+---
+title: 'Delete Contact'
+description: 'Delete a contact'
+---
+
+Delete a contact. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="string" required>
+  The contact ID
+</ParamField>
+
+<Warning>
+  This action cannot be undone. The contact will be permanently deleted.
+</Warning>
+
+<RequestExample>
+```bash Request
+DELETE /api/organizations/:orgId/contacts/:id
+```
+
+```bash cURL
+curl -X DELETE https://api.senderlab.io/api/organizations/1/contacts/1 \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "message": "Contact deleted successfully"
+}
+```
+</ResponseExample>

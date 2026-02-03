@@ -1,0 +1,26 @@
+---
+title: 'Segment Event'
+description: 'Start an automation on a schedule for everyone in a segment.'
+icon: 'clock'
+---
+
+The automation starts **on a schedule** for every contact who is in the chosen segment at that time. Unlike event-based triggers, this runs at fixed times (e.g. every day at 9:00); everyone in the segment enters the automation at those runs.
+
+## When it runs
+
+- At the **times you set** (e.g. specific hours of the day), the system checks the segment and starts the automation for each contact currently in the segment.
+- You choose the **days** (every day, weekdays, weekend, or specific days) and the **hours** (e.g. 9:00 and 14:00) in your chosen timezone.
+
+## What you can choose in the builder
+
+- **Segment** — The segment to use. Every contact in this segment at the scheduled time will enter the automation.
+- **Schedule** — How often to run: every day, weekdays, weekend, or specific days of the week.
+- **Days** — If you chose specific days, pick which days (e.g. Monday, Wednesday, Friday).
+- **Hours** — Up to a limited number of hours per day (e.g. 9 and 14 for 9:00 and 14:00). There may be a minimum gap between hours (e.g. 2 hours).
+- **Timezone** — The timezone for the scheduled hours (e.g. UTC or your local timezone).
+
+## Typical use cases
+
+- Daily or weekly “nurture” run for everyone in a “nurture” segment.
+- Scheduled re-engagement for contacts in an “inactive” segment at set times each week.
+- Recurring content or check-ins for segment members on a fixed schedule.

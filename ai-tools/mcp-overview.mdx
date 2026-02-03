@@ -1,0 +1,72 @@
+---
+title: 'MCP Server Overview'
+description: 'Use the SenderLab MCP server to interact with your backend through AI assistants'
+icon: 'robot'
+---
+
+The SenderLab MCP (Model Context Protocol) server exposes your backend API functionality as tools that AI assistants like Cursor, Claude Desktop, and other MCP-compatible clients can use.
+
+## What is MCP?
+
+<Info>
+The Model Context Protocol (MCP) is an open standard that enables AI assistants to securely access external tools, APIs, and data sources. It allows AI agents to perform actions beyond just conversation.
+</Info>
+
+## Features
+
+The SenderLab MCP server provides tools for:
+
+<CardGroup cols={2}>
+  <Card title="Organizations" icon="building">
+    List and get organization details
+  </Card>
+  <Card title="Contacts" icon="users">
+    List, search, create, update contacts, and manage lifetime value
+  </Card>
+  <Card title="Lists" icon="list">
+    Manage contact lists and get statistics
+  </Card>
+  <Card title="Campaigns" icon="envelope">
+    Create and manage email campaigns
+  </Card>
+  <Card title="Tags" icon="tag">
+    Organize contacts with tags
+  </Card>
+  <Card title="Automations" icon="gears">
+    View automation details and statistics
+  </Card>
+  <Card title="Email Templates" icon="file-lines">
+    Access email template library
+  </Card>
+  <Card title="Sending Infrastructure" icon="server">
+    View sending servers and domains
+  </Card>
+</CardGroup>
+
+## Benefits
+
+- **Natural Language Interface**: Ask your AI assistant to interact with SenderLab using plain English
+- **Automated Workflows**: Create contacts, campaigns, and manage lists through conversation
+- **Quick Insights**: Get statistics and information about your email marketing data instantly
+- **No Code Required**: Perform complex operations without writing API calls manually
+
+## How It Works
+
+The MCP server acts as a bridge between your AI assistant and the SenderLab backend:
+
+1. **AI Assistant** receives your request in natural language
+2. **MCP Server** translates it to the appropriate API call
+3. **Backend API** processes the request and returns data
+4. **MCP Server** formats the response for the AI assistant
+5. **AI Assistant** presents the results in a conversational format
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Setup Guide" icon="gear" href="/ai-tools/mcp-setup">
+    Configure the MCP server for Cursor or Claude Desktop
+  </Card>
+  <Card title="Tools Reference" icon="wrench" href="/ai-tools/mcp-tools">
+    Complete reference of all available tools
+  </Card>
+</CardGroup>

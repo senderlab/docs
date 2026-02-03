@@ -1,0 +1,87 @@
+---
+title: 'Create Campaign'
+description: 'Create a new email campaign'
+---
+
+Create a new email campaign. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField body="name" type="string" required>
+  Campaign name
+</ParamField>
+
+<ParamField body="subject" type="string" required>
+  Email subject line
+</ParamField>
+
+<ParamField body="from_name" type="string" required>
+  Sender name
+</ParamField>
+
+<ParamField body="from_email" type="string" required>
+  Sender email address
+</ParamField>
+
+<ParamField body="reply_to" type="string">
+  Reply-to email address
+</ParamField>
+
+<ParamField body="list_id" type="integer" required>
+  ID of the list to send to
+</ParamField>
+
+<ParamField body="content_html" type="string" required>
+  HTML email content
+</ParamField>
+
+<ParamField body="content_text" type="string">
+  Plain text email content (auto-generated from HTML if not provided)
+</ParamField>
+
+<ParamField body="sending_server_id" type="integer">
+  ID of the sending server to use
+</ParamField>
+
+<ParamField body="scheduled_at" type="string">
+  ISO 8601 datetime to schedule the campaign
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/campaigns
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/campaigns \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Product Launch Announcement",
+    "subject": "Introducing Our New Product!",
+    "from_name": "My Business",
+    "from_email": "noreply@mybusiness.com",
+    "reply_to": "support@mybusiness.com",
+    "list_id": 1,
+    "content_html": "<html><body><h1>Welcome!</h1></body></html>",
+    "content_text": "Welcome!",
+    "scheduled_at": "2024-01-15T10:00:00Z"
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "name": "Product Launch Announcement",
+    "status": "scheduled",
+    "scheduled_at": "2024-01-15T10:00:00Z",
+    "created_at": "2024-01-01T00:00:00Z"
+  }
+}
+```
+</ResponseExample>

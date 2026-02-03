@@ -1,0 +1,567 @@
+---
+title: 'MCP Tools Reference'
+description: 'Complete reference of all available MCP tools for interacting with SenderLab'
+icon: 'wrench'
+---
+
+The SenderLab MCP server provides tools for managing your email marketing platform. This reference documents all available tools and their parameters.
+
+## Organizations
+
+### list_organizations
+
+List all organizations the authenticated user has access to.
+
+**Parameters**: None
+
+**Example Usage**:
+```
+List all organizations
+```
+
+### get_organization
+
+Get details of a specific organization.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+
+**Example Usage**:
+```
+Get details for organization 1
+```
+
+## Contacts
+
+### list_contacts
+
+List or search contacts in an organization with optional filtering.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+- `listId` (string, optional) - Filter by list ID
+- `tagId` (string, optional) - Filter by tag ID
+- `status` (string, optional) - Filter by status: `subscribed`, `unsubscribed`, `bounced`, `spam`
+- `search` (string, optional) - Search query (searches email, first_name, last_name)
+- `page` (number, optional) - Page number (default: 1)
+- `perPage` (number, optional) - Items per page (default: 20)
+
+**Example Usage**:
+```
+List all subscribed contacts in organization 1
+Show me contacts with email containing 'gmail' in organization 1
+Find contacts in list 5 for organization 1
+```
+
+### get_contact
+
+Get details of a specific contact.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+- `contactId` (string, required) - Contact ID
+
+**Example Usage**:
+```
+Get contact 123 in organization 1
+```
+
+### create_contact
+
+Create a new contact in an organization.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+- `email` (string, required) - Contact email address
+- `firstName` (string, optional) - First name
+- `lastName` (string, optional) - Last name
+- `phone` (string, optional) - Phone number
+- `customFields` (object, optional) - Custom field values
+- `listIds` (array, optional) - List IDs to add contact to
+- `tagIds` (array, optional) - Tag IDs to add to contact
+
+**Example Usage**:
+```
+Create a contact with email john@example.com in organization 1
+Add a new contact john@example.com to list 5 in organization 1
+Create contact jane@example.com with first name Jane and last name Doe in organization 1
+```
+
+### update_contact
+
+Update an existing contact.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+- `contactId` (string, required) - Contact ID
+- `email` (string, optional) - New email address
+- `firstName` (string, optional) - First name
+- `lastName` (string, optional) - Last name
+- `phone` (string, optional) - Phone number
+- `customFields` (object, optional) - Custom field values
+
+**Example Usage**:
+```
+Update contact 123's first name to John in organization 1
+Change contact 123's email to newemail@example.com in organization 1
+```
+
+### update_contact_lifetime_value
+
+Update a contact's lifetime value (LTV) for financial tracking. Supports adding, subtracting, or setting the LTV value.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+- `contactId` (string, required) - Contact ID
+- `amount` (number, required) - The amount to add, subtract, or set
+- `operation` (string, optional) - Operation type: `set`, `add`, or `subtract` (default: `add`)
+- `transactionAmount` (number, optional) - Transaction amount for calculating average order value (AOV)
+- `updatePurchaseDates` (boolean, optional) - Whether to update purchase timestamps (default: `true`)
+
+**Example Usage**:
+```
+Add $99.99 to contact 123's lifetime value in organization 1
+Record a $50 purchase for contact 123 in organization 1
+Set contact 123's lifetime value to $500 in organization 1
+Process a $25 refund for contact 123 in organization 1
+```
+
+## Lists
+
+### list_lists
+
+List all lists in an organization.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+
+**Example Usage**:
+```
+List all lists in organization 1
+Show me all contact lists for organization 1
+```
+
+### get_list
+
+Get details of a specific list including statistics.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+- `listId` (string, required) - List ID
+
+**Example Usage**:
+```
+Get statistics for list 5 in organization 1
+Show me details about list 3 in organization 1
+```
+
+### create_list
+
+Create a new list in an organization.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+- `name` (string, required) - List name
+- `description` (string, optional) - List description
+
+**Example Usage**:
+```
+Create a new list called 'Newsletter Subscribers' in organization 1
+Add a list named 'VIP Customers' to organization 1
+```
+
+## Campaigns
+
+### list_campaigns
+
+List all campaigns in an organization.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+- `status` (string, optional) - Filter by status: `draft`, `scheduled`, `sending`, `sent`, `paused`, `cancelled`
+- `page` (number, optional) - Page number (default: 1)
+- `perPage` (number, optional) - Items per page (default: 20)
+
+**Example Usage**:
+```
+List all campaigns in organization 1
+Show me all sent campaigns in organization 1
+Get draft campaigns for organization 1
+```
+
+### get_campaign
+
+Get details of a specific campaign including statistics.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+- `campaignId` (string, required) - Campaign ID
+
+**Example Usage**:
+```
+Get statistics for campaign 10 in organization 1
+Show me details about campaign 5 in organization 1
+```
+
+### create_campaign
+
+Create a new email campaign.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+- `name` (string, required) - Campaign name
+- `subject` (string, required) - Email subject line
+- `fromName` (string, required) - From name
+- `fromEmail` (string, required) - From email address
+- `replyTo` (string, optional) - Reply-to email address
+- `listIds` (array, optional) - List IDs to send to
+- `segmentId` (string, optional) - Segment ID (alternative to listIds)
+- `emailTemplateId` (string, required) - Email template ID
+- `scheduledAt` (string, optional) - ISO 8601 datetime for scheduled send (if not provided, sends immediately)
+
+**Example Usage**:
+```
+Create a campaign called 'Weekly Newsletter' for organization 1
+Schedule a campaign for tomorrow at 10am in organization 1
+Create a campaign sending to list 5 using template 3 in organization 1
+```
+
+## Tags
+
+### list_tags
+
+List all tags in an organization.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+
+**Example Usage**:
+```
+List all tags in organization 1
+Show me all available tags for organization 1
+```
+
+### create_tag
+
+Create a new tag in an organization.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+- `name` (string, required) - Tag name
+- `color` (string, optional) - Tag color (hex code)
+
+**Example Usage**:
+```
+Create a tag called 'VIP' in organization 1
+Add a new tag 'Newsletter' with color #FF5733 to organization 1
+```
+
+## Automations
+
+### list_automations
+
+List all automations in an organization.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+- `status` (string, optional) - Filter by status: `active`, `paused`, `draft`
+
+**Example Usage**:
+```
+List all automations in organization 1
+Show me active automations for organization 1
+```
+
+### get_automation
+
+Get details of a specific automation.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+- `automationId` (string, required) - Automation ID
+
+**Example Usage**:
+```
+Get details for automation 5 in organization 1
+Show me statistics for automation 3 in organization 1
+```
+
+## Email Templates
+
+### list_email_templates
+
+List all email templates in an organization.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+
+**Example Usage**:
+```
+List all email templates in organization 1
+Show me available templates for organization 1
+```
+
+### get_email_template
+
+Get details of a specific email template.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+- `templateId` (string, required) - Email template ID
+
+**Example Usage**:
+```
+Get template 5 details in organization 1
+Show me the content of template 3 in organization 1
+```
+
+## Sending Infrastructure
+
+### list_sending_servers
+
+List all sending servers in an organization.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+
+**Example Usage**:
+```
+List all sending servers in organization 1
+Show me available sending servers for organization 1
+```
+
+### list_sending_domains
+
+List all sending domains in an organization.
+
+**Parameters**:
+- `organizationId` (string, required) - Organization ID
+
+**Example Usage**:
+```
+List all sending domains in organization 1
+Show me configured sending domains for organization 1
+```
+
+## Reports & Metrics
+
+These tools return the same data as the Dashboard, Campaign Detail, and Reports views: overview stats, campaign-level stats, and top reports (countries, cities, links, conversions, tracking IDs).
+
+### get_dashboard_stats
+
+Get dashboard overview stats (current vs previous period for trend). Same data as the Dashboard view: lists, contacts, campaigns, sent counts and period comparison.
+
+**Parameters**:
+- `organizationId` (string, optional) - Organization ID (defaults to MCP config `ORGANIZATION_ID` if omitted)
+- `organizationName` (string, optional) - Organization name (alternative to organizationId)
+- `periodDays` (number, optional) - Period in days for comparison (e.g. 7, 28). Default: 7
+
+**Example Usage**:
+```
+Get dashboard stats for the last 7 days
+Show me dashboard overview for my organization
+Dashboard stats for the last 28 days
+```
+
+### get_campaign_stats
+
+Get campaign statistics (sent, opens, clicks, bounces, etc.). Same as Campaign Detail overview.
+
+**Parameters**:
+- `organizationId` (string, optional) - Organization ID (defaults to MCP config if omitted)
+- `organizationName` (string, optional) - Organization name (alternative)
+- `campaignId` (string, required) - Campaign ID
+
+**Example Usage**:
+```
+Get stats for campaign 10
+Show me open and click rates for campaign 5
+```
+
+### get_metrics
+
+Query metrics (sent, opens, clicks, bounces, etc.) with optional campaign_id, automation_id, and date range. Same API as metrics in Dashboard/Campaign/Reports.
+
+**Parameters**:
+- `organizationId` (string, optional) - Organization ID (defaults to MCP config if omitted)
+- `organizationName` (string, optional) - Organization name (alternative)
+- `metrics` (array, required) - Metric names to return, e.g. `["sent", "unique_opens", "unique_clicks", "bounces"]`. Use `get_available_metrics` to list options.
+- `campaignId` (string, optional) - Filter by campaign ID
+- `automationId` (string, optional) - Filter by automation ID
+- `from` (string, optional) - Start date (YYYY-MM-DD)
+- `to` (string, optional) - End date (YYYY-MM-DD)
+- `period` (string, optional) - Preset: e.g. `last_7_days`, `last_30_days`, `this_month`
+
+**Example Usage**:
+```
+Get sent and open rate for the last 7 days
+Metrics for campaign 5: sent, unique_opens, unique_clicks
+Show bounces and complaints for last 30 days
+```
+
+### get_available_metrics
+
+List available metric names for `get_metrics` (e.g. sent, unique_opens, unique_clicks, bounces).
+
+**Parameters**:
+- `organizationId` (string, optional) - Organization ID (defaults to MCP config if omitted)
+- `organizationName` (string, optional) - Organization name (alternative)
+
+**Example Usage**:
+```
+List available metrics
+What metrics can I query with get_metrics?
+```
+
+### get_report_top_campaigns
+
+Top campaigns report: side-by-side comparison (sent, open rate, click rate, bounce rate). Same as Reports > Campaigns.
+
+**Parameters**:
+- `organizationId` (string, optional) - Organization ID (defaults to MCP config if omitted)
+- `organizationName` (string, optional) - Organization name (alternative)
+- `from` (string, optional) - Start date (YYYY-MM-DD)
+- `to` (string, optional) - End date (YYYY-MM-DD)
+- `limit` (number, optional) - Max rows (default: 50)
+
+**Example Usage**:
+```
+Top campaigns by performance for last month
+Show me top 20 campaigns by open rate
+```
+
+### get_report_top_countries
+
+Top countries report: opens and clicks by country. Same as Reports > Top countries.
+
+**Parameters**:
+- `organizationId` (string, optional) - Organization ID (defaults to MCP config if omitted)
+- `organizationName` (string, optional) - Organization name (alternative)
+- `from` (string, optional) - Start date (YYYY-MM-DD)
+- `to` (string, optional) - End date (YYYY-MM-DD)
+- `limit` (number, optional) - Max rows (default: 50)
+
+**Example Usage**:
+```
+Top countries by opens and clicks
+Geographic report for last 7 days
+```
+
+### get_report_top_cities
+
+Top cities report: opens and clicks by city. Same as Reports > Top cities.
+
+**Parameters**:
+- `organizationId` (string, optional) - Organization ID (defaults to MCP config if omitted)
+- `organizationName` (string, optional) - Organization name (alternative)
+- `from` (string, optional) - Start date (YYYY-MM-DD)
+- `to` (string, optional) - End date (YYYY-MM-DD)
+- `country` (string, optional) - Filter by country code
+- `limit` (number, optional) - Max rows (default: 50)
+
+**Example Usage**:
+```
+Top cities for opens and clicks
+Top cities in US for last 30 days
+```
+
+### get_report_top_links
+
+Top links report: most-clicked links across campaigns/automations. Same as Reports > Top links.
+
+**Parameters**:
+- `organizationId` (string, optional) - Organization ID (defaults to MCP config if omitted)
+- `organizationName` (string, optional) - Organization name (alternative)
+- `from` (string, optional) - Start date (YYYY-MM-DD)
+- `to` (string, optional) - End date (YYYY-MM-DD)
+- `campaignId` (string, optional) - Filter by campaign ID
+- `automationId` (string, optional) - Filter by automation ID
+- `limit` (number, optional) - Max rows (default: 50)
+
+**Example Usage**:
+```
+Most clicked links in the last 7 days
+Top links for campaign 5
+```
+
+### get_report_conversions
+
+Conversions report: goal completions from email sends. Same as Reports > Conversions.
+
+**Parameters**:
+- `organizationId` (string, optional) - Organization ID (defaults to MCP config if omitted)
+- `organizationName` (string, optional) - Organization name (alternative)
+- `from` (string, optional) - Start date (YYYY-MM-DD)
+- `to` (string, optional) - End date (YYYY-MM-DD)
+- `limit` (number, optional) - Max rows (default: 50)
+
+**Example Usage**:
+```
+Conversions for last 30 days
+Show me conversion report
+```
+
+### get_report_top_tracking_ids
+
+Top tracking IDs report: performance by subid/partner ID. Same as Reports > Top tracking IDs.
+
+**Parameters**:
+- `organizationId` (string, optional) - Organization ID (defaults to MCP config if omitted)
+- `organizationName` (string, optional) - Organization name (alternative)
+- `from` (string, optional) - Start date (YYYY-MM-DD)
+- `to` (string, optional) - End date (YYYY-MM-DD)
+- `limit` (number, optional) - Max rows (default: 50)
+
+**Example Usage**:
+```
+Top tracking IDs by performance
+Tracking ID report for last 7 days
+```
+
+## Documentation
+
+### fetch_docs_page
+
+Fetch SenderLab documentation page content by URL path. The docs are served at `DOCS_BASE_URL` (default `http://localhost:3000`). Use this to read doc content; when sharing with users, cite the URL (e.g. `http://localhost:3000/automations/triggers/overview`).
+
+**Parameters**:
+- `path` (string, required) - Doc path without leading slash, e.g. `automations/triggers/overview`, `ai-tools/mcp-setup`, `quickstart`
+
+**Example Usage**:
+```
+Fetch the automations triggers overview doc
+Get the MCP setup page
+Read the quickstart documentation
+```
+
+<Info>
+Ensure your docs dev server (e.g. Mintlify in the `docs.senderlab.io` folder) is running on the port specified by `DOCS_BASE_URL` so this tool can fetch content.
+</Info>
+
+## Usage Tips
+
+<Tip>
+Use natural language when asking your AI assistant to use these tools. The assistant will automatically select the right tool and parameters based on your request.
+</Tip>
+
+<Info>
+For tools that operate on an organization, you can omit `organizationId` when `ORGANIZATION_ID` is set in your MCP config (or when using HTTP with `X-Organization-Id`). Otherwise pass `organizationId` or `organizationName`. Use `list_organizations` to see available organizations.
+</Info>
+
+<Warning>
+Some operations like creating campaigns or contacts may have side effects. Always verify the results after performing write operations.
+</Warning>
+
+## Related Documentation
+
+<CardGroup cols={2}>
+  <Card title="MCP Overview" icon="robot" href="/ai-tools/mcp-overview">
+    Learn about the MCP server and its capabilities
+  </Card>
+  <Card title="Setup Guide" icon="gear" href="/ai-tools/mcp-setup">
+    Configure the MCP server for your AI assistant
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference/introduction">
+    Direct API endpoint documentation
+  </Card>
+</CardGroup>

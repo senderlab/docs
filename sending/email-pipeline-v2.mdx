@@ -1,0 +1,37 @@
+---
+title: "How Campaigns Use Sending Rules"
+description: "When you send a campaign, how routing and limits are applied"
+icon: "paper-plane"
+---
+
+When you send a campaign (or when an automation sends an email), SenderLab uses your sending rules automatically. You don’t run a separate “pipeline”—you just send; routing and limits are applied for you.
+
+---
+
+## What Happens When You Send
+
+1. **Recipients** – SenderLab determines who receives the campaign (lists, segments, suppressions, etc.).
+2. **Server choice** – For each recipient, it looks at your **routing** rules (scope, list, recipient domain, distribution) and picks the sending server (and domain) to use. If a **restriction** rule says that server may only send to certain domains, it checks that the recipient’s domain is allowed; if not, that server isn’t used for that recipient.
+3. **Limits** – Before sending each email, it checks your **sending limits**. If a limit would be exceeded (e.g. you’ve already hit 5/min to Gmail), the send may be delayed until the next allowed slot, or handled according to your configuration.
+4. **Send** – The email is sent through the chosen server. Opens, clicks, and bounces are tracked as usual.
+
+---
+
+## What You Need to Do
+
+- **Create sending rules** in **Settings → Sending Rules** (routing and/or limits).
+- **Send campaigns** (or use automations) as usual. No extra steps are required for rules to apply.
+
+<Info>
+Rules apply to campaigns and automations that use the sending servers and domains you configured. Make sure your campaign (or automation) uses a sender that is covered by your rules if you want that traffic to be routed or limited.
+</Info>
+
+---
+
+## Tips
+
+- Use **routing** to send Gmail (or other providers) through a dedicated server or to split traffic between servers.
+- Use **limits** to stay within provider-friendly volumes (e.g. 5/min to Gmail) and turn on **Spread evenly** when you want steadier sending.
+- Use **restriction** when a server should only be used for specific recipient domains (e.g. only gmail.com).
+
+For full detail on each option, see [Sending rules (routing & limits)](/sending/sending-rules) and [How limits work](/sending/rate-limiting).

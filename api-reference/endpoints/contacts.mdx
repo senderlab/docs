@@ -1,0 +1,619 @@
+---
+title: 'Contacts'
+description: 'Manage contacts and subscribers'
+---
+
+## List Contacts
+
+Retrieve contacts with optional filtering, searching, and pagination. Contacts are stored in Elasticsearch for fast search capabilities.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField query="page" type="integer">
+  Page number for pagination (default: 1)
+</ParamField>
+
+<ParamField query="per_page" type="integer">
+  Number of results per page (default: 50, max: 100)
+</ParamField>
+
+<ParamField query="search" type="string">
+  Search query to filter contacts by email, name, or custom fields
+</ParamField>
+
+<ParamField query="list_id" type="integer">
+  Filter contacts by list ID
+</ParamField>
+
+<ParamField query="tag_id" type="integer">
+  Filter contacts by tag ID
+</ParamField>
+
+<ParamField query="status" type="string">
+  Filter by status: `subscribed`, `unsubscribed`, or `bounced`
+</ParamField>
+
+<ParamField query="sort" type="string">
+  Sort field (default: `created_at`)
+</ParamField>
+
+<ParamField query="order" type="string">
+  Sort order: `asc` or `desc` (default: `desc`)
+</ParamField>
+
+<RequestExample>
+
+```bash cURL
+curl "https://api.senderlab.io/api/organizations/1/contacts?list_id=1&status=subscribed&page=1&per_page=50" \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": [
+    {
+      "id": 1,
+      "email": "contact@example.com",
+      "first_name": "Jane",
+      "last_name": "Smith",
+      "phone": "+1234567890",
+      "status": "subscribed",
+      "list_ids": [1, 2],
+      "lists": [
+        {"id": 1, "name": "Product A Newsletter"},
+        {"id": 2, "name": "Product B Newsletter"}
+      ],
+      "tag_ids": [1],
+      "tags": [
+        {"id": 1, "name": "VIP", "color": "#FF5733"}
+      ],
+      "custom_fields": {
+        "company": "Acme Corp",
+        "position": "Manager"
+      },
+      "subscribed_at": "2024-01-01T00:00:00Z",
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  ],
+  "meta": {
+    "current_page": 1,
+    "per_page": 50,
+    "total": 1250,
+    "last_page": 25,
+    "from": 1,
+    "to": 50
+  }
+}
+```
+</ResponseExample>
+
+---
+
+## Get Contact Details
+
+Retrieve details about a specific contact.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="string" required>
+  The contact ID
+</ParamField>
+
+<RequestExample>
+
+```bash cURL
+curl https://api.senderlab.io/api/organizations/1/contacts/1 \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "id": 1,
+  "email": "contact@example.com",
+  "first_name": "Jane",
+  "last_name": "Smith",
+  "phone": "+1234567890",
+  "status": "subscribed",
+  "list_ids": [1, 2],
+  "lists": [
+    {"id": 1, "name": "Product A Newsletter"},
+    {"id": 2, "name": "Product B Newsletter"}
+  ],
+  "tag_ids": [1],
+  "tags": [
+    {"id": 1, "name": "VIP", "color": "#FF5733"}
+  ],
+  "custom_fields": {
+    "company": "Acme Corp",
+    "position": "Manager"
+  },
+  "subscribed_at": "2024-01-01T00:00:00Z",
+  "unsubscribed_at": null,
+  "created_at": "2024-01-01T00:00:00Z",
+  "updated_at": "2024-01-01T00:00:00Z"
+}
+```
+</ResponseExample>
+
+---
+
+## Create Contact
+
+Create a new contact. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField body="email" type="string" required>
+  Contact email address
+</ParamField>
+
+<ParamField body="first_name" type="string">
+  Contact first name
+</ParamField>
+
+<ParamField body="last_name" type="string">
+  Contact last name
+</ParamField>
+
+<ParamField body="phone" type="string">
+  Contact phone number
+</ParamField>
+
+<ParamField body="list_ids" type="array">
+  Array of list IDs to add the contact to
+</ParamField>
+
+<ParamField body="tag_ids" type="array">
+  Array of tag IDs to assign to the contact
+</ParamField>
+
+<ParamField body="custom_fields" type="object">
+  Object containing custom field values
+</ParamField>
+
+<ParamField body="status" type="string">
+  Contact status: `subscribed` (default) or `unsubscribed`
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/contacts
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/contacts \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "newcontact@example.com",
+    "first_name": "John",
+    "last_name": "Doe",
+    "phone": "+1234567890",
+    "list_ids": [1, 2],
+    "tag_ids": [1],
+    "custom_fields": {
+      "company": "Acme Corp",
+      "position": "Manager"
+    }
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "id": 2,
+  "email": "newcontact@example.com",
+  "first_name": "John",
+  "last_name": "Doe",
+  "status": "subscribed",
+  "list_ids": [1, 2],
+  "tag_ids": [1],
+  "custom_fields": {
+    "company": "Acme Corp",
+    "position": "Manager"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}
+```
+</ResponseExample>
+
+---
+
+## Update Contact
+
+Update contact details. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="string" required>
+  The contact ID
+</ParamField>
+
+<ParamField body="email" type="string">
+  Contact email address
+</ParamField>
+
+<ParamField body="first_name" type="string">
+  Contact first name
+</ParamField>
+
+<ParamField body="last_name" type="string">
+  Contact last name
+</ParamField>
+
+<ParamField body="phone" type="string">
+  Contact phone number
+</ParamField>
+
+<ParamField body="custom_fields" type="object">
+  Object containing custom field values
+</ParamField>
+
+<ParamField body="status" type="string">
+  Contact status: `subscribed` or `unsubscribed`
+</ParamField>
+
+<RequestExample>
+```bash Request
+PUT /api/organizations/:orgId/contacts/:id
+```
+
+```bash cURL
+curl -X PUT https://api.senderlab.io/api/organizations/1/contacts/1 \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "first_name": "Updated Name",
+    "custom_fields": {
+      "company": "New Company"
+    }
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "id": 1,
+  "email": "contact@example.com",
+  "first_name": "Updated Name",
+  "last_name": "Smith",
+  "phone": "+1234567890",
+  "status": "subscribed",
+  "list_ids": [1, 2],
+  "lists": [
+    {"id": 1, "name": "Product A Newsletter"},
+    {"id": 2, "name": "Product B Newsletter"}
+  ],
+  "tag_ids": [1],
+  "tags": [
+    {"id": 1, "name": "VIP", "color": "#FF5733"}
+  ],
+  "custom_fields": {
+    "company": "New Company",
+    "position": "Manager"
+  },
+  "subscribed_at": "2024-01-01T00:00:00Z",
+  "unsubscribed_at": null,
+  "created_at": "2024-01-01T00:00:00Z",
+  "updated_at": "2024-01-02T00:00:00Z"
+}
+```
+</ResponseExample>
+
+---
+
+## Delete Contact
+
+Delete a contact. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="string" required>
+  The contact ID
+</ParamField>
+
+<Warning>
+  This action cannot be undone. The contact will be permanently deleted.
+</Warning>
+
+<RequestExample>
+```bash Request
+DELETE /api/organizations/:orgId/contacts/:id
+```
+
+```bash cURL
+curl -X DELETE https://api.senderlab.io/api/organizations/1/contacts/1 \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "message": "Contact deleted successfully"
+}
+```
+</ResponseExample>
+
+---
+
+## Bulk Create Contacts
+
+Create multiple contacts in a single request. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField body="contacts" type="array" required>
+  Array of contact objects to create
+</ParamField>
+
+<ParamField body="list_ids" type="array">
+  Default list IDs to add all contacts to
+</ParamField>
+
+<ParamField body="tag_ids" type="array">
+  Default tag IDs to assign to all contacts
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/contacts/bulk
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/contacts/bulk \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "contacts": [
+      {
+        "email": "contact1@example.com",
+        "first_name": "John",
+        "list_ids": [1]
+      },
+      {
+        "email": "contact2@example.com",
+        "first_name": "Jane",
+        "list_ids": [1]
+      }
+    ],
+    "list_ids": [1],
+    "tag_ids": [1]
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "created": 2,
+  "updated": 0,
+  "errors": []
+}
+```
+</ResponseExample>
+
+---
+
+## Add Contact to Lists
+
+Add a contact to one or more lists. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="string" required>
+  The contact ID
+</ParamField>
+
+<ParamField body="list_ids" type="array" required>
+  Array of list IDs to add the contact to
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/contacts/:id/lists
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/contacts/1/lists \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "list_ids": [1, 2]
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "message": "Contact added to lists successfully",
+  "contact": {
+    "id": 1,
+    "list_ids": [1, 2]
+  }
+}
+```
+</ResponseExample>
+
+---
+
+## Remove Contact from List
+
+Remove a contact from a specific list. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="string" required>
+  The contact ID
+</ParamField>
+
+<ParamField path="listId" type="integer" required>
+  The list ID to remove the contact from
+</ParamField>
+
+<RequestExample>
+```bash Request
+DELETE /api/organizations/:orgId/contacts/:id/lists/:listId
+```
+
+```bash cURL
+curl -X DELETE https://api.senderlab.io/api/organizations/1/contacts/1/lists/1 \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "message": "Contact removed from list successfully"
+}
+```
+</ResponseExample>
+
+---
+
+## Add Tags to Contact
+
+Add one or more tags to a contact. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="string" required>
+  The contact ID
+</ParamField>
+
+<ParamField body="tag_ids" type="array" required>
+  Array of tag IDs to add to the contact
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/contacts/:id/tags
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/contacts/1/tags \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tag_ids": [1, 2]
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "message": "Tags added to contact successfully",
+  "contact": {
+    "id": 1,
+    "tag_ids": [1, 2]
+  }
+}
+```
+</ResponseExample>
+
+---
+
+## Remove Tag from Contact
+
+Remove a tag from a contact. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="string" required>
+  The contact ID
+</ParamField>
+
+<ParamField path="tagId" type="integer" required>
+  The tag ID to remove
+</ParamField>
+
+<RequestExample>
+```bash Request
+DELETE /api/organizations/:orgId/contacts/:id/tags/:tagId
+```
+
+```bash cURL
+curl -X DELETE https://api.senderlab.io/api/organizations/1/contacts/1/tags/1 \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "message": "Tag removed from contact successfully"
+}
+```
+</ResponseExample>
+
+---
+
+## Export Contacts
+
+Export contacts to CSV format. Supports filtering and custom field selection.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField query="list_id" type="integer">
+  Filter contacts by list ID
+</ParamField>
+
+<ParamField query="tag_id" type="integer">
+  Filter contacts by tag ID
+</ParamField>
+
+<ParamField query="status" type="string">
+  Filter by status: `subscribed`, `unsubscribed`, or `bounced`
+</ParamField>
+
+<RequestExample>
+
+```bash cURL
+curl "https://api.senderlab.io/api/organizations/1/contacts/export?list_id=1&status=subscribed" \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -o contacts.csv
+```
+</RequestExample>
+
+<ResponseExample>
+```csv Response
+email,first_name,last_name,phone,status,company,position,subscribed_at,created_at
+contact@example.com,Jane,Smith,+1234567890,subscribed,Acme Corp,Manager,2024-01-01T00:00:00Z,2024-01-01T00:00:00Z
+newcontact@example.com,John,Doe,+1234567891,subscribed,Acme Corp,Manager,2024-01-01T00:00:00Z,2024-01-01T00:00:00Z
+```
+</ResponseExample>
+
+<Note>
+  The response is a CSV file with appropriate headers. All standard contact fields and custom fields are included in the export. The file can be downloaded directly or saved to a file using the `-o` flag in cURL.
+</Note>

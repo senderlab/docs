@@ -1,0 +1,25 @@
+---
+title: 'Trigger Journey'
+description: 'Start another automation (journey) for this contact.'
+icon: 'play'
+---
+
+**Trigger Journey** starts another automation for the same contact. The contact enters that automation from its trigger (or first step) and runs through it in addition to continuing in the current automation, unless you use **End Journey** to stop them there.
+
+## What it does
+
+- Starts the chosen automation (journey) for this contact.
+- The current automation can continue to the next step after this one. The other automation runs in parallel for the contact.
+
+## What you set in the builder
+
+- **Journey** — The automation to start. Pick from your existing automations. The contact will enter that automation and follow its steps.
+
+## Typical use cases
+
+- Start a sub-journey (e.g. “Post-purchase” or “Win-back”) from a main flow when a condition is met.
+- Reuse a shared sequence (e.g. “Welcome” or “Re-engagement”) from multiple automations by triggering it as a journey.
+
+<Info>
+If you want the contact to stop being in the other automation later, add an **End Journey** step in that automation (or in this one, if the builder supports it) and choose the same journey.
+</Info>

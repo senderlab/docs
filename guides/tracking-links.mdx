@@ -1,0 +1,75 @@
+---
+title: 'Campaign & template tracking links'
+description: 'How to add tracking fields and subids to links in campaigns and email templates'
+icon: 'link'
+---
+
+When you add links in **campaigns** or **email templates**, you can attach optional **tracking fields** and **subids**. These are stored with click/open events for reporting and integrations. They are **not** added to the redirect URL—they live only in our tracking data.
+
+## Where to set them
+
+In the **Visual** editor for a campaign or template:
+
+1. Add or select a link (e.g. "Shop now", "Unsubscribe").
+2. Open the **Edit Link** (or **Insert Link**) modal.
+3. Use **Tracking fields** and **Subids** in that same modal.
+
+All link options—URL, type, tracking fields, and subids—are in **one** Edit/Insert Link modal.
+
+## Link type and URL
+
+- **Type**: URL, Email, or Phone.  
+  We add `https://` for URLs and `mailto:` / `tel:` for email/phone when needed.
+- **URL**: The destination.  
+  For type **URL**, if you leave off the scheme we add `https://` on blur. Query params are **parsed on blur** and used to prefill tracking fields and subids (see below).
+
+## Tracking fields
+
+- **Key** (max 10 characters): e.g. `source`, `medium`, `campaign`.  
+  Use short, consistent names.
+- **Value** (max 30 characters): e.g. `newsletter`, `email`, `summer_sale`.
+
+You can add multiple key/value pairs with **+ Add**. They are stored as `data-tracking-fields` on the link and written into the `tracking_fields` array when we record clicks/opens. They are **not** appended to the redirect URL.
+
+## Subids
+
+**subid1** … **subid5** are five optional fields, often used for affiliate / partner IDs or other external identifiers. Same rules:
+
+- Stored on the link as `data-subid1` … `data-subid5`.
+- Sent to our tracking backend with the event.
+- **Not** included in the redirect URL.
+
+## Parsing params from the URL
+
+For **URL**-type links, when you focus out of the URL field (or when we load an existing link):
+
+- We parse the URL’s **query string**.
+- **subid1** … **subid5** from the query are mapped into the Subid 1–5 inputs.
+- Any other query params (e.g. `utm_campaign`, `source`) are added as **tracking fields** (key = param name, value = param value), subject to the same length limits (key ≤10, value ≤30).
+
+So you can paste a URL like  
+`https://example.com/offer?subid1=aff123&source=newsletter`  
+and, on blur, we’ll fill **subid1** and add a tracking field with key `source` and value `newsletter`.
+
+## Stored shape in tracking
+
+When we record a click or open, we store (conceptually):
+
+- **tracking_fields**: `[{ "key": "source", "value": "newsletter" }, …]`
+- **subid1** … **subid5**: one value each, if set.
+
+These live in the campaign/template tracking payload only; the redirect URL stays clean.
+
+## Summary
+
+| Item | In redirect URL? | Where it’s used |
+|------|------------------|------------------|
+| **href** (destination) | Yes | User is sent here on click. |
+| **Tracking fields** (key/value) | No | Stored with the event in tracking. |
+| **Subids 1–5** | No | Stored with the event in tracking. |
+
+Use tracking fields and subids when you need to slice reports (e.g. by source, campaign, or partner) or to send data to integrations, without changing the visible link URL.
+
+---
+
+For more details on how to use this data, see our [Custom Report Builder](/analytics/custom-reports) guide.

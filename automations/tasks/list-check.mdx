@@ -1,0 +1,25 @@
+---
+title: 'List Check'
+description: 'Check if the contact is in a list; branch to Yes or No.'
+icon: 'list'
+---
+
+**List Check** checks whether the contact is in the chosen list. The contact goes down the **Yes** path if they’re in the list, or the **No** path if they’re not.
+
+## What it does
+
+- Checks list membership for the contact.
+- Branches the flow: **Yes** if in the list, **No** if not.
+
+## What you set in the builder
+
+- **List** — The list to check. The contact must be in this list to go down the Yes path.
+
+## How branching works
+
+- **Yes** — Contact is in the list. Connect the next step(s) to the Yes output.
+- **No** — Contact is not in the list. Connect the next step(s) to the No output.
+
+<Tip>
+Use **List Check** to personalize by list (e.g. “already in Newsletter” gets one message, “not in Newsletter” gets a signup prompt) or to avoid sending to people already in a certain list.
+</Tip>

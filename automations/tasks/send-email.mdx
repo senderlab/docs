@@ -1,0 +1,33 @@
+---
+title: 'Send Email'
+description: 'Send an email to the contact (template, subject, sender, etc.).'
+icon: 'envelope'
+---
+
+**Send Email** sends an email to the contact. You choose the template (or subject and body), sender identity, and optional sending server or domain. You can use merge fields to personalize the content.
+
+## What it does
+
+- Sends one email to the contact at this step.
+- The email uses the template, subject, and sender you set. Merge fields (e.g. first name, custom fields, trigger data) are replaced with the contact’s data.
+
+## What you set in the builder
+
+- **Template** — The email template to use (or you may set subject and body directly if the builder allows).
+- **Subject** — The subject line. You can use merge fields (e.g. `Hi {{first_name}}`).
+- **Body** — The email body (if not using a full template). Merge fields are supported.
+- **Sender identity** — The “From” name and email (e.g. your brand or support address).
+- **Sending server / domain** — Optional; choose how the email is sent (e.g. which server or domain). Defaults may apply if left unset.
+- **Reply-to** — Optional reply-to address.
+- **Suppression lists** — Optional; skip sending if the contact is in selected suppression lists (global lists may still apply).
+
+## Merge fields
+
+You can use placeholders that are replaced with the contact’s data or trigger data, for example:
+
+- Contact fields: first name, last name, email, standard and custom fields.
+- Trigger data: any extra data sent when the automation was started (e.g. from a webhook or form).
+
+<Tip>
+Use merge fields in subject and body to personalize (e.g. `Hi {{first_name}}`, `You signed up from {{source}}`). Check your builder for the exact syntax.
+</Tip>

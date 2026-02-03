@@ -1,0 +1,36 @@
+---
+title: 'Get List Statistics'
+description: 'Retrieve statistics for a list'
+---
+
+Retrieve statistics for a list, including total contacts, subscribed/unsubscribed counts, and growth metrics.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The list ID
+</ParamField>
+
+<RequestExample>
+
+```bash cURL
+curl https://api.senderlab.io/api/organizations/1/lists/1/stats \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "total_contacts": 1250,
+    "subscribed": 1200,
+    "unsubscribed": 50,
+    "growth_rate": 5.2,
+    "recent_subscriptions": 25
+  }
+}
+```
+</ResponseExample>

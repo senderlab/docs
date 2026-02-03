@@ -1,0 +1,51 @@
+---
+title: 'Update Tag'
+description: 'Update tag details'
+---
+
+Update tag details. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The tag ID
+</ParamField>
+
+<ParamField body="name" type="string">
+  Tag name
+</ParamField>
+
+<ParamField body="color" type="string">
+  Hex color code for the tag
+</ParamField>
+
+<RequestExample>
+```bash Request
+PUT /api/organizations/:orgId/tags/:id
+```
+
+```bash cURL
+curl -X PUT https://api.senderlab.io/api/organizations/1/tags/1 \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Premium VIP",
+    "color": "#9B59B6"
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "name": "Premium VIP",
+    "color": "#9B59B6",
+    "updated_at": "2024-01-02T00:00:00Z"
+  }
+}
+```
+</ResponseExample>

@@ -1,0 +1,52 @@
+---
+title: "How Limits Work"
+description: "How sending limits are applied and what spread evenly and warmup do"
+icon: "gauge-high"
+---
+
+This page explains at a high level how your sending limits are applied: which limit wins when several could apply, what **Spread evenly** does, and how **warmup** affects daily caps.
+
+---
+
+## Which Limit Applies
+
+You can have multiple rules that might apply to the same email (e.g. a rule for “server A → gmail.com,” a rule for “gmail.com for the whole org,” and a global cap on server A). SenderLab evaluates them from **most specific to least specific** and enforces **all** of them. The **most restrictive** limit in each time window (minute, hour, day) is what actually caps your sends.
+
+**Examples:**
+
+- A per-domain rule “5/min to gmail.com” and a server global “100/hour” both apply: you can send at most 5/min to Gmail and at most 100/hour on that server.
+- If you set “10/min” in one rule and “5/min” in another for the same scope, the 5/min limit is the one that caps you.
+
+Before applying limits, SenderLab also checks that the recipient domain isn’t on your **suppression/blacklist** and that the sending server is allowed to send to that domain (e.g. allowlist or restriction rules).
+
+---
+
+## Spread Evenly
+
+When you turn on **Spread evenly** for a limit, SenderLab spreads sends over the time window instead of sending in bursts.
+
+**Why use it:** Many mailbox providers (e.g. Gmail, Outlook) react better to steady volume than to sudden spikes. Spreading can help with deliverability and reputation.
+
+**What you’ll see:** Emails are sent at more regular intervals (e.g. one every few seconds) rather than many at once when the limit allows. If a send would exceed the effective “interval,” it may be delayed until the next slot.
+
+---
+
+## Warmup
+
+New sending servers and domains often need a **warmup** period: you gradually increase volume so providers learn to trust the IP/domain. SenderLab supports warmup for sending servers (and sending domains when configured).
+
+**How it works at a high level:**
+
+- You enable warmup on a server (or domain) and set a target volume and duration.
+- During warmup, a **daily cap** is applied in addition to your normal per-minute, per-hour, and per-day limits. That daily cap starts low and increases over the warmup period.
+- Once warmup is complete, only your normal sending rules and limits apply.
+
+Warmup is configured on the **sending server** (or sending domain), not in sending rules. Sending rules still apply as usual; warmup adds an extra daily limit during the warmup period.
+
+---
+
+## Summary
+
+- **Multiple limits** – All applicable limits are enforced; the most restrictive one in each window caps your sends.
+- **Spread evenly** – Sends are spread over the window instead of burst; often better for reputation.
+- **Warmup** – Adds a ramping daily cap for new servers/domains; configured on the server, not in sending rules.

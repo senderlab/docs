@@ -1,0 +1,49 @@
+---
+title: 'Get Automation Statistics'
+description: 'Retrieve statistics for an automation'
+---
+
+Retrieve statistics for an automation, including total contacts, active contacts, completed contacts, and step-by-step conversion rates.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The automation ID
+</ParamField>
+
+<RequestExample>
+
+```bash cURL
+curl https://api.senderlab.io/api/organizations/1/automations/1/stats \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "total_contacts": 1250,
+    "active": 150,
+    "completed": 1000,
+    "failed": 100,
+    "step_conversions": [
+      {
+        "step_id": 1,
+        "step_order": 1,
+        "completed": 1200,
+        "conversion_rate": 96.0
+      },
+      {
+        "step_id": 2,
+        "step_order": 2,
+        "completed": 1000,
+        "conversion_rate": 83.3
+      }
+    ]
+  }
+}
+```
+</ResponseExample>

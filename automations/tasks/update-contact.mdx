@@ -1,0 +1,23 @@
+---
+title: 'Update Contact'
+description: 'Update standard fields on the contact (e.g. first name, status).'
+icon: 'user-pen'
+---
+
+**Update Contact** updates one or more standard fields on the contact (e.g. first name, last name, status). You can set a value or use operations like append, increment, or decrement if the builder supports them.
+
+## What it does
+
+- Writes to the contact’s standard fields (e.g. first_name, last_name, status).
+- You choose the field, the value, and optionally the operation (e.g. set, append, increment).
+
+## What you set in the builder
+
+- **Field** — The standard field to update (e.g. first_name, last_name, status). The list depends on your account.
+- **Value** — The value to set (or to use with the operation).
+- **Operation** — Usually “set” (replace), or “append,” “prepend,” “increment,” “decrement,” “multiply” if supported for that field.
+
+## Typical use cases
+
+- Update the contact’s name or status when they complete a step or form.
+- Sync data from an external system (e.g. via webhook) by updating fields in an automation.

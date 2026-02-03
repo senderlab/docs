@@ -1,0 +1,84 @@
+---
+title: "How We Calculate Billing"
+description: "Monthly invoices, proration on plan change, overage, and credits"
+icon: "calculator"
+---
+
+This page explains how SenderLab calculates your monthly bill: base plan, [plan changes and proration](#plan-changes-and-proration), [overage](#overage), and [credits or discounts](#credits-and-discounts).
+
+---
+
+## Billing Period
+
+- Billing is **monthly** by **calendar month** (e.g. 1st to last day of the month).
+- Your **monthly invoice** is for the full month at your plan’s price, minus any [credits or discounts](#credits-and-discounts) applied for that period.
+
+---
+
+## Base Plan and Included Amounts
+
+Each plan has:
+
+- A **monthly price** (e.g. $399, $949, $1,499).
+- **Contacts included** – Number of contacts allowed before overage (e.g. 10M, 20M, 40M).
+- **Emails per month included** – Emails (or messages) you can send per month before overage (e.g. 1M, 5M, 7M).
+
+Your organization can also have **custom limits** set by support (e.g. extra contacts or emails included). The **effective** included amounts are: plan defaults plus any overrides or [credits/adjustments](#credits-and-discounts) for that period.
+
+---
+
+## Plan Changes and Proration
+
+When you **change plan in the middle of a billing period** (e.g. from Starter to Growth on the 15th), we **prorate** so you only pay for what you use:
+
+1. **Credit** – We give you a credit for the **unused** portion of your **current** plan (e.g. remaining days in the month at the old plan price).
+2. **Charge** – We charge you for the **remaining** days on the **new** plan at a prorated amount.
+
+**Formula (conceptually):**
+
+- `days_remaining` = number of days from the change date to the end of the current billing period.
+- `days_in_period` = total days in that billing period (e.g. 28–31).
+- **Credit** = (old plan monthly price) × (days_remaining / days_in_period).
+- **Charge** = (new plan monthly price) × (days_remaining / days_in_period).
+- **Net** = Charge − Credit. You pay the net amount (or receive a credit if you downgrade).
+
+You see this **proration preview** in the app when you click to change plan (e.g. “For the remaining X days you’ll be charged $Y” or “you’ll receive a $Y credit”).
+
+- **If proration is applied**: A separate **proration invoice** is created for the remainder of the current period. Your **next full month** is then invoiced at the new plan price.
+- **If proration is off** (e.g. an admin disables it): The plan change is effective immediately for access, but the **next full month’s invoice** is at the new plan price—no mid-period proration invoice.
+
+---
+
+## Overage
+
+If you use **more contacts** or **more emails per month** than your plan (plus any [credits/adjustments](#credits-and-discounts)) include:
+
+- **Overage** is charged per **1,000 extra contacts** and per **1,000 extra emails** (or messages) in that month.
+- The per-1k rates are set per plan (e.g. a few cents per 1k contacts and per 1k emails). Exact rates are shown in the app on the Plan tab.
+
+Overage is included on your **monthly invoice** when we calculate it (either as line items or as part of the total, depending on how we bill that month).
+
+---
+
+## Credits and Discounts
+
+Support (or an admin) can apply **per-period adjustments** for your organization:
+
+- **Fixed credit** – A fixed amount (in dollars) subtracted from your invoice for that period.
+- **Extra contacts / extra emails** – Additional contacts or emails **included** for that period (so they don’t count as overage).
+- **Percentage discount** – A discount (e.g. 10%) applied to the plan amount for that period before the fixed credit.
+
+These are applied when we **create or finalize** your invoice for that period. Your invoice line items (or description) will show when a credit or discount was applied (e.g. “Credit (unused previous plan)”, “Discount (10%)”, “Credit ($50.00)”).
+
+---
+
+## Summary
+
+| What                | How we calculate it |
+| ------------------- | ------------------- |
+| **Monthly invoice** | Plan price for the full month, minus credits/discounts, plus overage if any. |
+| **Plan change**    | Proration: credit for unused old plan + charge for prorated new plan for remainder of period (if proration is on). |
+| **Overage**        | Per 1,000 extra contacts and per 1,000 extra emails, at your plan’s overage rates. |
+| **Credits/discounts** | Fixed credit, extra included contacts/emails, or % discount for that period, applied at invoice time. |
+
+For exact numbers for your org, check **Settings → Billing** (current plan, limits, and invoices).

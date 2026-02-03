@@ -1,0 +1,36 @@
+---
+title: 'List All Lists'
+description: 'Retrieve all lists in an organization'
+---
+
+Retrieve all lists in an organization.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<RequestExample>
+
+```bash cURL
+curl https://api.senderlab.io/api/organizations/1/lists \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": [
+    {
+      "id": 1,
+      "organization_id": 1,
+      "name": "Product A Newsletter",
+      "slug": "product-a-newsletter",
+      "description": "Newsletter for Product A customers",
+      "sending_domain_id": null,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  ]
+}
+```
+</ResponseExample>

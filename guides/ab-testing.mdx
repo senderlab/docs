@@ -1,0 +1,495 @@
+---
+title: "A/B Split Testing"
+description: "Learn how to optimize your email campaigns using A/B split testing to find what works best for your audience"
+icon: "flask-vial"
+---
+
+## What is A/B Testing?
+
+A/B testing (also called split testing) lets you test different versions of your email campaigns to find which performs better. Instead of guessing what will work, you can make data-driven decisions based on real engagement from your audience.
+
+<Info>
+**Perfect for**: Testing subject lines, email content, sender identities, or complete email variations to maximize opens, clicks, and conversions.
+</Info>
+
+---
+
+## Getting Started
+
+### Creating Your First A/B Test
+
+<Steps>
+  <Step title="Create a new campaign">
+    Navigate to **Campaigns** → **New Campaign** and select **A/B Email Campaign** when prompted to choose your campaign type.
+  </Step>
+  
+  <Step title="Configure your test">
+    - **Name your campaign**: Give it a descriptive name like "Newsletter Subject Test"
+    - **Choose what to test**: Select from subject lines, content templates, sender identities, or test everything at once
+    - **Select how to send**: Choose between sending a sample first or sending to everyone immediately
+  </Step>
+  
+  <Step title="Set up variants">
+    Configure 2-4 different versions (called variants) to test. Each variant can have different:
+    - Subject lines and preheaders
+    - Email templates and content
+    - Sender identities
+  </Step>
+  
+  <Step title="Choose recipients and send">
+    Select your audience (lists or segments) and send your test. The system will automatically distribute recipients between your variants.
+  </Step>
+</Steps>
+
+---
+
+## What Can You Test?
+
+### Subject Line & Preheader
+Test different subject lines to see which gets more opens.
+
+**Example variants**:
+- Variant A: "Quick update for you"
+- Variant B: "Important news and updates from our team"
+
+<Tip>
+Best for: Improving open rates. The subject line is the first thing your recipients see.
+</Tip>
+
+### Email Content / Templates
+Test different email designs, layouts, or content approaches.
+
+**Example variants**:
+- Variant A: Minimalist template with text focus
+- Variant B: Rich media template with images and graphics
+
+<Tip>
+Best for: Improving click rates and engagement. Different designs resonate with different audiences.
+</Tip>
+
+### Sender Identity
+Test which sender name and email address gets better engagement.
+
+**Example variants**:
+- Variant A: "John Smith from Company Name"
+- Variant B: "Company Newsletter Team"
+
+<Tip>
+Best for: Building trust and authority. Sometimes a personal name works better, sometimes a brand name does.
+</Tip>
+
+### Everything (Full Test)
+Test complete variations including subject, content, and sender all at once.
+
+**Example use case**: Testing two completely different campaign approaches to see which overall strategy performs better.
+
+<Warning>
+This tests more variables at once, so it's harder to know exactly which element drove the results. Use this when you want to test completely different approaches.
+</Warning>
+
+---
+
+## Send Modes
+
+You have two options for how to send your A/B test:
+
+### Send Sample and Wait for Results (Recommended)
+
+Send a portion of your audience first, wait for results, then send the winning version to everyone else.
+
+**How it works**:
+1. You choose what percentage to send as a test (default: 30%)
+2. The system splits this test group equally between your variants
+3. After a waiting period (default: 24 hours), the system analyzes results
+4. The winning variant is automatically sent to the remaining audience
+
+**Example** with 10,000 recipients and 30% sample:
+- **Test sample (30%)**: 3,000 recipients
+  - Variant A: 1,500 recipients
+  - Variant B: 1,500 recipients
+- **Winner group (70%)**: 7,000 recipients (receive the winning variant)
+
+<Tip>
+**Use this when**: You want to optimize before sending to your full list. This is the safest and most common approach.
+</Tip>
+
+### Send 100% Splitting the Tests
+
+Send your entire audience immediately, split equally between variants, for comparison purposes only.
+
+**How it works**:
+1. Everyone gets an email immediately
+2. Recipients are split equally between variants
+3. You can compare performance after the campaign
+4. No "winner" is sent (everyone already received an email)
+
+**Example** with 10,000 recipients:
+- Variant A: 5,000 recipients
+- Variant B: 5,000 recipients
+- No waiting or winner phase
+
+<Tip>
+**Use this when**: You want performance data for future campaigns, or when the campaign is time-sensitive and you can't wait.
+</Tip>
+
+---
+
+## Winning Criteria
+
+Choose what metric determines the winner:
+
+<CardGroup cols={2}>
+  <Card title="Highest Open Rate" icon="envelope-open">
+    Best for subject line tests. Measures how many recipients opened your email.
+  </Card>
+  <Card title="Highest Click Rate" icon="hand-pointer">
+    Best for content tests. Measures how many recipients clicked links in your email.
+  </Card>
+  <Card title="Highest Click-to-Open Rate" icon="chart-line">
+    Measures clicks relative to opens. Shows which email was more engaging for those who opened it.
+  </Card>
+  <Card title="Highest Conversion Rate" icon="trophy">
+    Best for sales campaigns. Measures actual purchases or conversions from your email.
+  </Card>
+</CardGroup>
+
+### Manual Selection
+
+Choose "Manual Selection" if you want to review results yourself and decide which variant to send.
+
+<Note>
+With manual selection, auto-send is disabled. You'll need to manually choose and send the winner after reviewing the results.
+</Note>
+
+---
+
+## Wait Time
+
+The wait time determines how long the system waits after sending test emails before determining a winner.
+
+### Recommended Wait Times
+
+- **24 hours (Default)**: Good for most campaigns. Gives recipients time to check email.
+- **48 hours**: Better for B2B or professional audiences who may check email less frequently.
+- **72+ hours**: For complex campaigns or when targeting international audiences across time zones.
+
+<Warning>
+**Too short** (< 12 hours): Not enough data, unreliable results
+**Too long** (> 7 days): Diminishing returns, campaign becomes stale
+</Warning>
+
+### What Happens During Wait Time?
+
+1. Test emails are sent to your sample audience
+2. Recipients open and click over the next 24-48 hours
+3. The system tracks all engagement (opens, clicks, conversions)
+4. After the wait time, statistical analysis determines if there's a clear winner
+5. If auto-send is enabled, the winner is automatically sent to remaining recipients
+
+---
+
+## Understanding Results
+
+### Variant Performance Cards
+
+Each variant shows:
+- **Recipients**: How many people received this variant
+- **Open Rate**: Percentage who opened the email
+- **Click Rate**: Percentage who clicked links
+- **Click-to-Open Rate**: Of those who opened, how many clicked
+
+### Statistical Confidence
+
+The system uses statistical analysis to ensure results are reliable, not just random chance.
+
+**Confidence Score**: Shows how certain we are that one variant is truly better
+- **95%+**: Very confident - clear winner ✓
+- **90-94%**: Fairly confident - likely winner
+- **< 90%**: Not enough confidence - need more data
+
+<Info>
+The system requires **95% confidence** before declaring a winner. This ensures you're making decisions based on real performance differences, not luck.
+</Info>
+
+### Winner Badge
+
+When a winner is determined with statistical confidence, you'll see:
+- **🏆 Winner badge** on the best-performing variant
+- **Confidence score** showing statistical certainty
+- **Lift percentage** showing how much better the winner performed
+
+---
+
+## Auto-Send Winner
+
+When enabled, the system automatically sends the winning variant to your remaining audience once a winner is determined.
+
+### How Auto-Send Works
+
+<Steps>
+  <Step title="Test completes">
+    After the wait time, the system calculates which variant performed best.
+  </Step>
+  
+  <Step title="Winner validated">
+    Statistical analysis ensures the winner is real (95% confidence required).
+  </Step>
+  
+  <Step title="Automatic sending">
+    The winning variant is queued and sent to all remaining recipients automatically.
+  </Step>
+  
+  <Step title="Notification">
+    You receive a notification that the winner has been sent.
+  </Step>
+</Steps>
+
+<Tip>
+**Pro tip**: Enable auto-send for hands-off optimization. Disable it if you want to review results before sending.
+</Tip>
+
+---
+
+## Best Practices
+
+### Sample Size Guidelines
+
+- **Minimum recommended**: 200 total recipients (100 per variant)
+- **Ideal**: 1,000+ total recipients for reliable results
+- **Small lists** (< 200): Consider sending 100% split mode instead
+
+### Test One Thing at a Time
+
+<Warning>
+For the most actionable insights, test one element at a time:
+- Test subjects first → Find winner
+- Test content next (using winning subject) → Find winner
+- Test sender (using winning subject + content) → Perfect combo!
+</Warning>
+
+### Give Tests Enough Time
+
+**Don't determine winners too quickly**:
+- Most people don't check email immediately
+- Engagement happens over 24-48 hours
+- Rushing leads to unreliable results
+
+**Recommended wait times**:
+- B2C/Newsletter: 24 hours
+- B2B/Professional: 48 hours
+- International: 48-72 hours
+
+### Write Clear Variant Names
+
+Give each variant a descriptive name to remember what you tested:
+- ✓ "Urgent tone" vs "Friendly tone"
+- ✓ "Benefit-focused" vs "Feature-focused"
+- ✗ "Test 1" vs "Test 2"
+
+---
+
+## Example Scenarios
+
+### Scenario 1: Newsletter Subject Line Test
+
+**Goal**: Increase open rates for monthly newsletter
+
+**Setup**:
+- Campaign type: A/B Email Campaign
+- Test: Subject Line & Preheader Only
+- Send mode: Send 30% sample and wait
+- Winning criteria: Highest Open Rate
+- Wait time: 24 hours
+- Auto-send: Enabled
+
+**Variants**:
+- Variant A: "Your monthly update is here"
+- Variant B: "Don't miss this month's insights"
+
+**Result**: After 24 hours, Variant B wins with 35% open rate vs 28% for A. The system automatically sends Variant B to remaining 70% of your list.
+
+### Scenario 2: Template Comparison
+
+**Goal**: Find which email design drives more clicks
+
+**Setup**:
+- Campaign type: A/B Email Campaign  
+- Test: Email Content / Template Only
+- Send mode: Send 100% splitting tests
+- Winning criteria: Highest Click Rate
+
+**Variants**:
+- Variant A: Text-focused minimalist template
+- Variant B: Image-rich engaging template
+
+**Result**: Everyone receives the email. After analyzing, you see Variant B got 8% click rate vs 5% for A. You'll use Variant B for future campaigns.
+
+### Scenario 3: Complete Strategy Test
+
+**Goal**: Test two different campaign approaches
+
+**Setup**:
+- Campaign type: A/B Email Campaign
+- Test: Everything (Subject + Content + Sender)
+- Send mode: Send 40% sample and wait
+- Winning criteria: Highest Conversion Rate
+- Wait time: 48 hours
+
+**Variants**:
+- Variant A: "Sale ends soon" (urgent) + promotional template + Sales Team sender
+- Variant B: "We thought you'd like this" (helpful) + educational template + CEO sender
+
+**Result**: After 48 hours, Variant A drives 15% more conversions. Winner sent to remaining 60%.
+
+---
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="What happens if there's no clear winner?">
+    If results aren't statistically significant (less than 95% confidence), the system won't automatically select a winner. You can:
+    - Wait longer for more data to accumulate
+    - Manually select a winner based on the data
+    - Send one variant manually to the remainder
+  </Accordion>
+
+  <Accordion title="Can I edit a test after it starts?">
+    Once a campaign starts sending, you cannot change:
+    - The number of variants
+    - Traffic allocation percentages
+    - Test type or send mode
+    
+    You CAN still edit:
+    - Variant subject lines (if test hasn't sent yet)
+    - Email templates
+    - Preheader text
+    - Auto-send settings
+  </Accordion>
+
+  <Accordion title="Can I test more than 2 variants?">
+    Yes! You can test up to 4 variants (A, B, C, D). However, more variants require more recipients to reach statistical significance. We recommend starting with 2 variants.
+  </Accordion>
+
+  <Accordion title="Does A/B testing work with warmup and rate limits?">
+    Yes, absolutely. All A/B test emails respect your sending server's warmup schedule and rate limits. The system automatically throttles sending to stay within your limits.
+  </Accordion>
+
+  <Accordion title="Can I pause or cancel an A/B test?">
+    Yes. You can pause or cancel a campaign just like regular campaigns. If you've only sent the test sample, the winner group won't be sent.
+  </Accordion>
+
+  <Accordion title="How is the winner determined?">
+    The system uses statistical analysis (two-proportion z-test) to ensure the winning variant is genuinely better, not just lucky. Results must show 95% confidence before a winner is declared.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Tips for Success
+
+<CardGroup cols={2}>
+  <Card title="Start Simple" icon="seedling">
+    Begin with subject line tests - they're easy to set up and have the biggest impact on opens.
+  </Card>
+  
+  <Card title="Use 30% Sample" icon="percent">
+    The default 30% is a good balance. You get reliable test data while keeping most of your audience for the winner.
+  </Card>
+  
+  <Card title="Enable Auto-Send" icon="wand-magic-sparkles">
+    Let the system handle winner distribution. It's automatic and ensures the best variant reaches your audience.
+  </Card>
+  
+  <Card title="Wait 24+ Hours" icon="clock">
+    Give your test time to collect meaningful data. Most opens and clicks happen in the first 48 hours.
+  </Card>
+</CardGroup>
+
+---
+
+## Common Mistakes to Avoid
+
+<Warning>
+**Don't test too many things at once**: Testing subject + content + sender simultaneously makes it impossible to know what drove the results.
+</Warning>
+
+<Warning>
+**Don't use tiny audiences**: With fewer than 200 recipients, you won't get statistically reliable results. Consider 100% split mode instead.
+</Warning>
+
+<Warning>
+**Don't determine winners too quickly**: Waiting only a few hours gives incomplete data. Most email engagement happens over 24-48 hours.
+</Warning>
+
+<Warning>
+**Don't ignore variant names**: Label your variants clearly so you can remember what you tested and apply learnings to future campaigns.
+</Warning>
+
+---
+
+## Advanced Features
+
+### Traffic Allocation
+
+By default, test sample recipients are split equally (50/50 for 2 variants). You can customize allocation:
+- Variant A: 70%
+- Variant B: 30%
+
+<Note>
+All variants must sum to 100%. Unequal splits are useful when you want to test a risky variation with less audience exposure.
+</Note>
+
+### Manual Winner Selection
+
+If you prefer to review results yourself:
+1. Choose "Manual Selection" as your winning criteria
+2. Send your test
+3. Review performance in the campaign detail page
+4. Manually select your preferred variant
+5. Click "Send Winner" to send to remainder
+
+---
+
+## Viewing Results
+
+After your test sends, visit the campaign detail page and click the **Split Test** tab to see:
+
+- **Variant comparison cards** showing performance metrics
+- **Statistical confidence** indicators
+- **Winner badge** when determined
+- **Send winner button** (if auto-send is disabled)
+
+### Key Metrics
+
+Each variant displays:
+- **Open Rate**: % of recipients who opened
+- **Click Rate**: % of recipients who clicked
+- **Click-to-Open Rate**: Of those who opened, % who clicked
+- **Conversions**: Purchases or goal completions (if tracked)
+
+---
+
+## Need Help?
+
+<CardGroup cols={2}>
+  <Card title="Contact Support" icon="life-ring" href="mailto:support@senderlab.io">
+    Have questions? Our support team is here to help.
+  </Card>
+  
+  <Card title="Best Practices Guide" icon="lightbulb" href="/guides/email-marketing-best-practices">
+    Learn more about email marketing optimization strategies.
+  </Card>
+</CardGroup>
+
+---
+
+## Summary
+
+A/B testing helps you:
+- ✅ Make data-driven decisions
+- ✅ Improve open and click rates
+- ✅ Understand what resonates with your audience
+- ✅ Continuously optimize your campaigns
+- ✅ Increase ROI from email marketing
+
+Start with simple subject line tests, use the default settings, and let the system handle winner selection automatically. You'll be optimizing like a pro in no time!

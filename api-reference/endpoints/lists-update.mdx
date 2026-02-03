@@ -1,0 +1,68 @@
+---
+title: 'Update List'
+description: 'Update list details'
+---
+
+Update list details. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The list ID
+</ParamField>
+
+<ParamField body="name" type="string">
+  List name
+</ParamField>
+
+<ParamField body="slug" type="string">
+  URL-friendly list identifier
+</ParamField>
+
+<ParamField body="description" type="string">
+  List description
+</ParamField>
+
+<ParamField body="settings" type="object">
+  List settings object
+</ParamField>
+
+<ParamField body="sending_domain_id" type="integer">
+  ID of the sending domain to use for this list
+</ParamField>
+
+<RequestExample>
+```bash Request
+PUT /api/organizations/:orgId/lists/:id
+```
+
+```bash cURL
+curl -X PUT https://api.senderlab.io/api/organizations/1/lists/1 \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Updated Newsletter Name",
+    "settings": {
+      "double_opt_in": false
+    }
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "name": "Updated Newsletter Name",
+    "settings": {
+      "double_opt_in": false,
+      "welcome_email": true
+    },
+    "updated_at": "2024-01-02T00:00:00Z"
+  }
+}
+```
+</ResponseExample>

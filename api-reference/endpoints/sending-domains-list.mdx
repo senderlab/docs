@@ -1,0 +1,37 @@
+---
+title: 'List Sending Domains'
+description: 'Retrieve all sending domains in an organization'
+---
+
+Retrieve all sending domains in an organization.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<RequestExample>
+
+```bash cURL
+curl https://api.senderlab.io/api/organizations/1/sending-domains \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": [
+    {
+      "id": 1,
+      "organization_id": 1,
+      "domain": "example.com",
+      "verification_status": "verified",
+      "dkim_status": "verified",
+      "spf_status": "verified",
+      "dmarc_status": "verified",
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  ]
+}
+```
+</ResponseExample>

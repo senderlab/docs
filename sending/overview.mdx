@@ -1,0 +1,55 @@
+---
+title: "Sending Rules Overview"
+description: "Control which server sends your email and how much you send to each mailbox provider"
+icon: "route"
+---
+
+Sending rules let you control two things: **which sending server** is used for a given email (routing) and **how many emails** you send per minute, hour, or day to specific mailbox providers (sending limits). You can define routing only, limits only, or both in a single rule.
+
+<Info>
+**Where to manage rules**: **Settings → Sending Rules**. You can also open rules for a specific server from that server’s **Sending Rules** tab.
+</Info>
+
+---
+
+## What Sending Rules Do
+
+### Routing
+
+Routing decides **which sending server** is used for each email. You can:
+
+- Apply a rule to your whole **account** or only to a **list** (e.g. Newsletter).
+- Restrict when the rule applies (e.g. only when the recipient’s email is **Gmail** or **Outlook**).
+- Split traffic between servers by **percentage** (e.g. 60% server A, 40% server B) or by **fixed count** (e.g. first 100 to server A).
+- Use **restriction** rules so a server is only used for certain recipient domains (e.g. “this server only for gmail.com”).
+
+This helps you dedicate servers to specific providers, balance load, or keep some traffic on a separate IP.
+
+### Sending Limits
+
+Limits cap **how much** you send to a given mailbox provider (e.g. gmail.com, outlook.com) or to a whole **mailbox provider group** (e.g. Google, Microsoft). You set:
+
+- **Per minute** – Max emails per minute to that domain or group.
+- **Per hour** – Max emails per hour.
+- **Per day** – Max emails per day.
+
+You can turn on **Spread evenly** so sends are spread over the time window instead of sent in bursts, which many providers prefer.
+
+---
+
+## When Rules Apply
+
+When you send a campaign (or automation), SenderLab:
+
+1. Chooses the sending server for each recipient using your **routing** rules (scope, list, recipient domain, distribution).
+2. Checks that the chosen server is allowed to send to that recipient (e.g. restriction rules and server allowlists).
+3. Enforces your **sending limits** so you never exceed the per-minute, per-hour, or per-day caps you set.
+
+You don’t need to do anything special—once rules are set, they apply automatically to campaigns and automations that use the relevant servers and domains.
+
+---
+
+## Next Steps
+
+- [Sending rules (routing & limits)](/sending/sending-rules) – Rule types, scope, match vs restriction, distribution, and limit options.
+- [How limits work](/sending/rate-limiting) – How limits are combined, spread evenly, and warmup.

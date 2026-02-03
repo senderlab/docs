@@ -1,0 +1,52 @@
+---
+title: 'Invite User to Organization'
+description: 'Send an invitation to join the organization'
+---
+
+Send an invitation to join the organization. Requires owner or admin role.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField body="email" type="string" required>
+  Email address of the user to invite
+</ParamField>
+
+<ParamField body="role" type="string" required>
+  Role to assign: `owner`, `admin`, `member`, or `viewer`
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/invite
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/invite \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "newuser@example.com",
+    "role": "member"
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "invitation": {
+      "id": 1,
+      "organization_id": 1,
+      "email": "newuser@example.com",
+      "role": "member",
+      "token": "abc123...",
+      "expires_at": "2024-01-08T00:00:00Z",
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  }
+}
+```
+</ResponseExample>

@@ -1,0 +1,36 @@
+---
+title: 'Test Connection'
+description: 'Test the connection to a sending server'
+---
+
+Test the connection to a sending server. Requires admin role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The sending server ID
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/sending-servers/:id/test
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/sending-servers/1/test \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "success": true,
+    "message": "Connection test successful"
+  }
+}
+```
+</ResponseExample>

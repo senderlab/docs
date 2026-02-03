@@ -1,0 +1,42 @@
+---
+title: 'Stop Warmup'
+description: 'Stop the warmup process for a sending server'
+---
+
+Stop the warmup process for a sending server. Requires admin role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField path="id" type="integer" required>
+  The sending server ID
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/sending-servers/:id/warmup/stop
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/sending-servers/1/warmup/stop \
+  -H "Authorization: Bearer your_jwt_token_here"
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "server": {
+      "id": 1,
+      "warmup_enabled": false
+    },
+    "warmup": {
+      "enabled": false,
+      "status": "disabled"
+    }
+  }
+}
+```
+</ResponseExample>

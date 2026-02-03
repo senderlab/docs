@@ -1,0 +1,46 @@
+---
+title: 'Update Organization'
+description: 'Update organization settings'
+---
+
+Update organization settings. Requires owner or admin role.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField body="name" type="string">
+  Organization name
+</ParamField>
+
+<ParamField body="slug" type="string">
+  URL-friendly organization identifier
+</ParamField>
+
+<RequestExample>
+```bash Request
+PUT /api/organizations/:orgId
+```
+
+```bash cURL
+curl -X PUT https://api.senderlab.io/api/organizations/1 \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Updated Business Name"
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "name": "Updated Business Name",
+    "slug": "my-business",
+    "updated_at": "2024-01-02T00:00:00Z"
+  }
+}
+```
+</ResponseExample>

@@ -1,0 +1,21 @@
+---
+title: 'End Journey'
+description: 'Stop this contact’s participation in another automation.'
+icon: 'stop'
+---
+
+**End Journey** removes the contact from the chosen automation (journey). They will no longer receive steps from that automation. The current automation can continue to the next step after this one.
+
+## What it does
+
+- Stops the contact’s progress in the chosen automation.
+- They are removed from that journey; no further steps from it will run. The current automation keeps running unless you also end it.
+
+## What you set in the builder
+
+- **Journey** — The automation to end for this contact. Pick the same automation you started with **Trigger Journey** (or any other journey they’re in).
+
+## Typical use cases
+
+- Stop a “trial” or “nurture” journey when the contact converts or unsubscribes.
+- Exit a sub-journey from the main flow when a condition is met (e.g. “if they purchase, end the win-back journey”).

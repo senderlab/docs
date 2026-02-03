@@ -1,0 +1,48 @@
+---
+title: 'Automations overview'
+description: 'What automations are and how they work: triggers start the flow, steps run for each contact.'
+icon: 'workflow'
+---
+
+Automations are multi-step workflows that run for **one contact at a time**. Something starts the automation (a **trigger**), then the contact moves through the steps you add (**tasks**)—emails, waits, conditions, list changes, and more.
+
+## How it works
+
+1. **Trigger** — Something happens (e.g. a contact subscribes to a list, you receive a webhook, or a scheduled check runs). That event starts the automation for that contact.
+2. **Steps** — The contact goes through each step in order: send an email, wait 2 days, check if they’re in a segment, add a tag, etc. Steps can branch (e.g. “if in list” vs “if not in list”).
+3. **End** — The automation ends when the contact reaches an **End** step, completes all steps, or you cancel it.
+
+<Info>
+Every automation has exactly one trigger (the first step). You build the rest of the flow by adding tasks and connecting them in the builder.
+</Info>
+
+---
+
+## Triggers
+
+Triggers define **when** the automation starts for a contact:
+
+- **Event-based** — When something happens (contact subscribes, tag added, contact updated, email sent, custom field changed, etc.).
+- **Scheduled** — **Segment Event** runs on a schedule (e.g. every day at 9:00) and starts the automation for each contact who matches a segment.
+- **Webhook** — You send an HTTP POST to a unique URL; the contact is identified by email or contact ID. Great for integrations (e.g. checkout, signup from your app).
+
+See [Triggers overview](/automations/triggers/overview) for the full list and links to each trigger.
+
+---
+
+## Tasks (steps)
+
+Tasks are the steps that run after the trigger:
+
+- **Control flow** — Wait For (delay), Continue If (condition), Segment Check, List Check, Custom Field Check, Trigger Journey, End Journey, Split Test, End.
+- **Contact** — Add Tag, Remove Tag, Add to List, Remove From List, Update Contact, Update Custom Field.
+- **Email** — Send Email.
+- **Webhook** — Call Webhook (send an HTTP request to an external URL from inside the automation).
+
+See [Tasks overview](/automations/tasks/overview) for the full list and links to each task.
+
+---
+
+## Triggering via HTTP (Webhook)
+
+To start an automation from your app or an external system, use the **Webhook** trigger and send a POST request to the automation’s unique URL. Full details and code examples: [Webhook trigger](/automations/triggers/webhook).

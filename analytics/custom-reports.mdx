@@ -1,0 +1,41 @@
+---
+title: "Custom Report Builder"
+description: "Build tailored analytics by combining any metrics and dimensions you need."
+---
+
+When our predefined reports aren't enough, the Custom Report Builder allows you to create your own specialized analytics views.
+
+## Building a Report
+
+The builder uses a simple 4-step wizard to guide you through creating a report:
+
+### 1. Report Details
+Give your report a name and description so you can find it later in your saved reports list. You can also set a default reporting period (e.g., always show the last 30 days).
+
+### 2. Choose Metrics
+Select exactly which data points you want to see side-by-side. You can combine engagement metrics (Opens, Clicks) with delivery metrics (Sent, Delivered, Bounces).
+
+### 3. Filters
+Optionally narrow your data down to a specific **Campaign**, **Automation**, or **List**. This is useful for tracking performance for a specific product launch or marketing funnel.
+
+### 4. Data Grouping
+This is the most powerful part of the builder. You can choose up to 5 levels of nested grouping. For example:
+*   **Campaign > Country > City**: See how each campaign performed in different regions.
+*   **Country > Link**: See which products were most popular in different countries.
+
+## Dimensions Available
+
+You can group your data by several built-in dimensions:
+
+*   **Geography**: Country, City.
+*   **Engagement**: Link (Click URL), Tracking ID (`subid`).
+*   **Entities**: Campaign, Automation, Recipient Domain.
+*   **Custom Tracking**: Any custom `sl_*` parameter you've added to your tracking links.
+
+## Saving and Sharing
+
+Once you've built a custom report, it is saved to your organization's list. You can view it anytime with a single click, and it will always use your latest real-time data.
+
+<Note>
+  You can click on any row in a custom report to "drill down" into the next grouping level you've defined.
+</Note>

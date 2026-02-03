@@ -1,0 +1,83 @@
+---
+title: 'Create Sending Domain'
+description: 'Create a new sending domain'
+---
+
+Create a new sending domain. Requires member role or higher.
+
+<ParamField path="orgId" type="integer" required>
+  The organization ID
+</ParamField>
+
+<ParamField body="domain" type="string" required>
+  Domain name (e.g., "example.com")
+</ParamField>
+
+<RequestExample>
+```bash Request
+POST /api/organizations/:orgId/sending-domains
+```
+
+```bash cURL
+curl -X POST https://api.senderlab.io/api/organizations/1/sending-domains \
+  -H "Authorization: Bearer your_jwt_token_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "domain": "example.com"
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "data": {
+    "id": 1,
+    "organization_id": 1,
+    "domain": "example.com",
+    "dkim_selector": "default",
+    "verification_token": "abc123...",
+    "verification_status": "pending",
+    "dkim_status": "pending",
+    "spf_status": "pending",
+    "dmarc_status": "pending",
+    "dns_records": {
+      "verification": {
+        "type": "TXT",
+        "name": "_senderlab-verification.example.com",
+        "value": "abc123...",
+        "status": "pending",
+        "required": true,
+        "description": "Proves ownership of this domain"
+      },
+      "spf": {
+        "type": "TXT",
+        "name": "example.com",
+        "value": "v=spf1 include:_spfsenderlab.io ~all",
+        "status": "pending",
+        "required": false,
+        "description": "Authorizes mail servers to send on behalf of your domain"
+      },
+      "dmarc": {
+        "type": "TXT",
+        "name": "_dmarc.example.com",
+        "value": "v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com",
+        "status": "pending",
+        "required": false,
+        "description": "Tells receiving servers how to handle authentication failures"
+      },
+      "dkim": {
+        "type": "TXT",
+        "name": "default._domainkey.example.com",
+        "value": null,
+        "status": "not_applicable",
+        "required": false,
+        "description": "DKIM keys not generated. Only needed if sending via SMTP.",
+        "note": "Generate DKIM keys if you plan to send via SMTP servers"
+      }
+    },
+    "created_at": "2024-01-01T00:00:00Z"
+  }
+}
+```
+</ResponseExample>

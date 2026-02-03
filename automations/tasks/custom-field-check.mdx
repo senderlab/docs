@@ -1,0 +1,27 @@
+---
+title: 'Custom Field Check'
+description: 'Check a custom field value; branch to Yes or No.'
+icon: 'input-text'
+---
+
+**Custom Field Check** checks the value of a custom field on the contact. The contact goes down the **Yes** path if the condition is true, or the **No** path if it’s false.
+
+## What it does
+
+- Reads the custom field value and compares it using the operator and value you set (e.g. “plan equals premium,” “score is greater than 10,” “notes is empty”).
+- Branches the flow: **Yes** if the condition is true, **No** if not.
+
+## What you set in the builder
+
+- **Field name** — The name of the custom field to check (e.g. `plan`, `score`, `notes`).
+- **Operator** — The comparison (e.g. is, is not, contains, is empty, is set, is greater than). The list depends on your account.
+- **Value** — The value to compare against. Not needed for “is empty,” “is set,” etc.
+
+## How branching works
+
+- **Yes** — The condition is true. Connect the next step(s) to the Yes output.
+- **No** — The condition is false. Connect the next step(s) to the No output.
+
+<Tip>
+Use **Custom Field Check** to branch on data you store (e.g. plan, lifecycle stage, score) or to skip steps when a field is missing or empty.
+</Tip>
